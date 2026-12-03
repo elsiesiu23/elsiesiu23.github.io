@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Dragon Dice · Object-oriented and Mobile Device Programming — Elsie Siu</title>
-  <meta name="description" content="Inside Dragon Dice, an Android game with original artwork by Elsie Siu and a battle scene that changes with Hong Kong’s weather.">
+  <meta name="description" content="Our team built Dragon Dice in Android Studio. I created its artwork and connected Hong Kong’s current weather to the battle scene.">
   <link rel="stylesheet" href="course-notes.css?v=case-study-2">
 <!-- portfolio chrome -->
 <link rel="preload" as="image" href="dd-opening-forest.webp">
 <link rel="stylesheet" href="dragon-dice.css">
-<link rel="stylesheet" href="dragon-world.css">
+<link rel="stylesheet" href="dragon-world.css?v=device-alpha">
 <script src="dragon-game.js" defer></script>
 <link rel="stylesheet" href="portfolio-header.css">
 <script src="portfolio-header.js" defer></script>
@@ -44,7 +44,7 @@
       <p class="metadata">Semester 3 · July 2025</p>
       <p class="subject">Object-oriented and Mobile Device Programming</p>
       <h1 id="dragon-title">Dragon Dice</h1>
-      <p class="lead">Roll two dice, face a dragon and earn your next weapon. In our Android game, the forest changes with the weather in Hong Kong. I created the game artwork and wrote the code that decides which sky the player sees.</p>
+      <p class="lead">We built Dragon Dice in Android Studio. The player rolls two dice to attack a dragon and can spend their first 100 coins on a bow. I created the game artwork and wrote the code that changes the forest sky with the weather in Hong Kong.</p>
       <p class="kind">Group Android game</p>
     </div>
     <div class="dd-hero-art" aria-hidden="true"></div>
@@ -56,17 +56,18 @@
   </section>
   <section id="game-interface" class="dragon-interface" aria-labelledby="dd-interface-title">
   <h2 id="dd-interface-title">Playing through Dragon Dice</h2>
+  <p>The idea for using dice came from class. Our lecturer had just explained dice logic, and I tried it straight away by turning a roll into an attack. In our game, a two and a four deal six damage with the sword. A pair of threes also adds up to six. Because the faces match, that hit doubles to twelve.</p>
   <ol class="dd-game-stages">
     <li><h3>Name the hero</h3><p>The title zooms in as the music starts. Tap the opening screen to enter a name, or leave the field empty to play as “Hero”. The name then appears above the battle. We used Android’s <code>SharedPreferences</code> to remember a named player for the next round.</p></li>
-    <li><h3>Roll an attack</h3><p>Two dice show the roll. Their sum determines the sword’s damage, and rolling a pair doubles it. For example, a three and a three deal 12 damage with the sword. The dragon’s health bar shows what remains, starting at 24 points in the first level and 48 in the second. Each level has two animated dragon designs.</p></li>
+    <li><h3>Roll an attack</h3><p>Tap the roll button to see both dice faces. The game adds the two values, applies the weapon and matching-pair rules, then takes the damage off the dragon’s health bar. The dragon starts with 24 health points in the first level and 48 in the second. Each level has two animated dragon designs.</p></li>
     <li><h3>Spend the first 100 coins</h3><p>The player starts with a sword and an empty purse. Winning the first level earns exactly enough to buy the bow. Buying it takes the balance back to zero and unlocks a choice of weapons. The bow doubles the sword’s damage for the same roll, so that same pair of threes now deals 24.</p></li>
     <li><h3>Return after victory</h3><p>Clearing the second level opens the victory screen. Tapping it returns to the title. On a repeat run, a named player can go straight back into battle with the bow they unlocked. Leaving the name blank takes the player through the name screen again.</p></li>
   </ol>
   <div class="dd-screen-gallery dd-art-gallery">
-    <figure class="evidence dd-art-item"><a href="course-dragon-dice-3.webp" aria-label="Enlarge the Dragon Dice opening screen"><img src="course-dragon-dice-3.webp" width="1120" height="2400" decoding="async" loading="lazy" alt="The Dragon Dice logo over a forest clearing, with a prompt to tap the screen."></a><figcaption>The game opens in the forest. Tap the title screen to name the hero.</figcaption></figure>
-    <figure class="dd-art-item"><a href="dd-ui-name.webp" aria-label="Enlarge the character naming screen"><img src="dd-ui-name.webp" width="560" height="1200" loading="lazy" decoding="async" alt="A dragon and die sit above the name field on a sunlit forest scene."></a><figcaption>The name box sits between the game logo and the start button.</figcaption></figure>
-    <figure class="dd-art-item"><a href="dd-ui-weapons.webp" aria-label="Enlarge the weapon inventory screen"><img src="dd-ui-weapons.webp" width="560" height="1200" loading="lazy" decoding="async" alt="The sword is marked as equipped. The dimmed bow row displays its 100-coin price."></a><figcaption>Before the first victory, the inventory shows the equipped sword and the cost of the locked bow.</figcaption></figure>
-    <figure class="dd-art-item"><a href="dd-ui-victory.webp" aria-label="Enlarge the victory screen"><img src="dd-ui-victory.webp" width="560" height="1200" loading="lazy" decoding="async" alt="Two illustrated dragons frame a Chinese message congratulating the hero for protecting the village."></a><figcaption>The final message thanks the player for protecting the village and unlocks another run.</figcaption></figure>
+    <figure class="evidence dd-art-item"><a href="course-dragon-dice-3.webp?v=device-alpha" aria-label="Enlarge the Dragon Dice opening screen"><img src="course-dragon-dice-3.webp?v=device-alpha" width="1120" height="2400" decoding="async" loading="lazy" alt="The Dragon Dice logo over a forest clearing, with a prompt to tap the screen."></a><figcaption>The game opens in the forest. Tap the title screen to name the hero.</figcaption></figure>
+    <figure class="dd-art-item"><a href="dd-ui-name.webp?v=device-alpha" aria-label="Enlarge the character naming screen"><img src="dd-ui-name.webp?v=device-alpha" width="560" height="1200" loading="lazy" decoding="async" alt="A dragon and die sit above the name field on a sunlit forest scene."></a><figcaption>The name box sits between the game logo and the start button.</figcaption></figure>
+    <figure class="dd-art-item"><a href="dd-ui-weapons.webp?v=device-alpha" aria-label="Enlarge the weapon inventory screen"><img src="dd-ui-weapons.webp?v=device-alpha" width="560" height="1200" loading="lazy" decoding="async" alt="The sword is marked as equipped. The dimmed bow row displays its 100-coin price."></a><figcaption>Before the first victory, the inventory shows the equipped sword and the cost of the locked bow.</figcaption></figure>
+    <figure class="dd-art-item"><a href="dd-ui-victory.webp?v=device-alpha" aria-label="Enlarge the victory screen"><img src="dd-ui-victory.webp?v=device-alpha" width="560" height="1200" loading="lazy" decoding="async" alt="Two illustrated dragons frame a Chinese message congratulating the hero for protecting the village."></a><figcaption>The final message thanks the player for protecting the village and unlocks another run.</figcaption></figure>
   </div>
 </section>
 
@@ -120,11 +121,11 @@ runOnUiThread(() -&gt; {
   </div>
   <div class="dd-compare-pictures">
     <figure class="evidence" id="dd-shot-sunset" data-dd-shot="sunset">
-      <a href="course-dragon-dice-1.webp" aria-label="Enlarge the sunset battle screenshot"><img src="course-dragon-dice-1.webp" width="1120" height="2400" loading="lazy" decoding="async" alt="Level one. Warm light falls behind a slate-coloured dragon and onto the path below the dice."></a>
+      <a href="course-dragon-dice-1.webp?v=device-alpha" aria-label="Enlarge the sunset battle screenshot"><img src="course-dragon-dice-1.webp?v=device-alpha" width="1120" height="2400" loading="lazy" decoding="async" alt="Level one. Warm light falls behind a slate-coloured dragon and onto the path below the dice."></a>
       <figcaption><strong>Sunset.</strong> Warm light picks out the distant trees and the path behind the dice.</figcaption>
     </figure>
     <figure class="evidence" id="dd-shot-rain" data-dd-shot="rain">
-      <a href="course-dragon-dice-2.webp" aria-label="Enlarge the rainy battle screenshot"><img src="course-dragon-dice-2.webp" width="1120" height="2400" loading="lazy" decoding="async" alt="Level one. Pale diagonal rain crosses a dark sky behind a red dragon. The dice and weapon button occupy the same positions."></a>
+      <a href="course-dragon-dice-2.webp?v=device-alpha" aria-label="Enlarge the rainy battle screenshot"><img src="course-dragon-dice-2.webp?v=device-alpha" width="1120" height="2400" loading="lazy" decoding="async" alt="Level one. Pale diagonal rain crosses a dark sky behind a red dragon. The dice and weapon button occupy the same positions."></a>
       <figcaption><strong>Rain.</strong> Diagonal streaks cross the dark canopy above the dragon.</figcaption>
     </figure>
   </div>

@@ -234,6 +234,11 @@ html[data-theme="dark"] .dragon-dice main .mast {
 .dragon-dice main .dd-screen-gallery .dd-art-item a { height: auto; aspect-ratio: 8 / 15; grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: .45rem; }
 .dragon-dice main .dd-art-item a { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .dragon-dice main .dd-art-item img { min-height: 0; min-width: 0; }
+.dragon-dice main :is(.dd-screen-gallery, .dd-compare) figure a {
+  background: transparent;
+  box-shadow: none;
+}
+.dragon-dice main :is(.dd-screen-gallery, .dd-compare) figure img { box-shadow: none; }
 @media(max-width: 760px) {
   .dragon-dice main .dd-screen-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
