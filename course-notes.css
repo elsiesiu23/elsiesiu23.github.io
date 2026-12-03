@@ -37,3 +37,27 @@ figcaption {margin:.65rem .2rem 0;line-height:1.45}
 .net-core {border-left:2px dashed #738d7c;margin-left:2em;padding:.65rem 1rem;font-size:.88em}
 .net-access {margin-top:1rem;background:#f2e2c4;border-color:#c7ad7b}
 @media(max-width:780px){.wrap{width:min(100% - 2rem,610px)}.mast,.notes{grid-template-columns:1fr}.notes{gap:.5rem}.mast{gap:1.5rem}.evidence img{max-height:330px}.foot{align-items:start}}
+
+/* A case study reads in the same order on the workbench and on a phone. */
+.role {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:2rem;align-items:baseline;padding:clamp(1.3rem,3vw,2.25rem);background:var(--card);border:1px solid var(--line);border-left:5px solid #446651;border-radius:4px 16px 16px 4px;margin-bottom:2.5rem}
+.role h2,.role p {margin:0}.role p,.copy p,.results p {font-size:1.06rem;line-height:1.68}
+.copy h2:not(:first-child){margin-top:1.8rem}
+.evidence a:hover {border-color:#896951}
+.evidence img {max-height:430px}
+.notes {align-items:start;padding-top:2.5rem;padding-bottom:2rem}
+.notes .evidence {align-self:center}
+.results {padding:2rem 0 2.75rem;border-top:1px solid var(--line)}
+.result-copy {max-width:70ch}
+.result-images {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:clamp(1.05rem,3vw,2rem);margin-top:1.4rem}
+.result-images figure:only-child {max-width:720px}
+.code-note {margin:1.6rem 0 .5rem}
+.code-note h3 {font-size:1.12rem;margin:0 0 .35em}
+pre {border-radius:10px;background:#25352e;color:#f5f1e3;padding:1rem;overflow-x:auto;max-width:100%;font: .88rem/1.65 ui-monospace,Menlo,Consolas,monospace;tab-size:4}
+pre:focus-visible {outline:3px solid #855500;outline-offset:2px}
+.code-note p {font-size:.97rem}
+table {width:100%;border-collapse:collapse;margin:1.25rem 0;font-variant-numeric:tabular-nums;background:var(--card)}
+caption {padding:.4rem 0;text-align:left;color:var(--soft);font-weight:650}
+td,th {text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+thead th {background:#e3eadb}
+.conclusion {margin-top:.25rem}
+@media(max-width:780px){.role{grid-template-columns:1fr;gap:.75rem;margin-bottom:1.5rem}.notes,.results{padding:1.55rem 0}.result-images{grid-template-columns:1fr}.copy p{margin-bottom:1rem}.foot a:last-child{text-align:right}.evidence img{max-height:395px}.foot{align-items:center}}
