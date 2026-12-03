@@ -1,11 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cold Storage Warehouse System · Embedded Systems — Elsie Siu</title>
-<meta name="description" content="When an item passes the door of a cold store, the system has two jobs. It needs to record the stock change and keep checking whether the room is cold enough. We built a tabletop warehouse around a Raspberry Pi to try this out. An RFID label identifies the item, a DHT11 measures the air, and a small LCD shows the stock count, the latest event and whether movement has been detected."><link rel="stylesheet" href="course-notes.css?v=case-study-2"></head>
-<body><a class="skip" href="#main">Skip to project</a>
-<header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
+<meta name="description" content="When an item passes the door of a cold store, the system has two jobs. It needs to record the stock change and keep checking whether the room is cold enough. We built a tabletop warehouse around a Raspberry Pi to try this out. An RFID label identifies the item, a DHT11 measures the air, and a small LCD shows the stock count, the latest event and whether movement has been detected."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
+<link rel="stylesheet" href="portfolio-header.css">
+<script src="portfolio-header.js" defer></script>
+<!-- /portfolio chrome -->
+</head>
+<body>
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="./#top" aria-label="Elsie Siu home">
+      <span class="ep-brand-mark" aria-hidden="true">E</span>
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <a href="./#school-projects">School projects</a>
+      <a href="./#competitions">Competitions</a>
+      <a href="./#about">About</a>
+      <a href="./#writing">Writing</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <div class="ep-actions">
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">EEE3456 · Semester 4 · November 2025</p><p class="subject">Embedded Systems</p><h1>Cold Storage Warehouse System</h1><p class="lead">When an item passes the door of a cold store, the system has two jobs. It needs to record the stock change and keep checking whether the room is cold enough. We built a tabletop warehouse around a Raspberry Pi to try this out. An RFID label identifies the item, a DHT11 measures the air, and a small LCD shows the stock count, the latest event and whether movement has been detected.</p><p class="kind">Group prototype</p></div><figure class="evidence"><a href="course-cold-storage-1.webp?v=case-study-2" aria-label="Enlarge image. Our finished model. The reader sits on the left wall, the cooling fan is at the back and the LCD faces outwards.">
+<section class="mast"><div><p class="metadata">Semester 4 · November 2025</p><p class="subject">Embedded Systems</p><h1>Cold Storage Warehouse System</h1><p class="lead">When an item passes the door of a cold store, the system has two jobs. It needs to record the stock change and keep checking whether the room is cold enough. We built a tabletop warehouse around a Raspberry Pi to try this out. An RFID label identifies the item, a DHT11 measures the air, and a small LCD shows the stock count, the latest event and whether movement has been detected.</p><p class="kind">Group prototype</p></div><figure class="evidence"><a href="course-cold-storage-1.webp?v=case-study-2" aria-label="Enlarge image. Our finished model. The reader sits on the left wall, the cooling fan is at the back and the LCD faces outwards.">
 <img src="course-cold-storage-1.webp?v=case-study-2" width="2000" height="1500" decoding="async" alt="Our finished model. The reader sits on the left wall, the cooling fan is at the back and the LCD faces outwards."></a><figcaption>Our finished model. The reader sits on the left wall, the cooling fan is at the back and the LCD faces outwards.</figcaption></figure></section>
 <section class="role" aria-labelledby="role"><h2 id="role">My contribution</h2><p>I wrote the Python driver that communicates with the M3650 RFID reader over UART. I also implemented the temperature and cooling task, the motion and display task, and the startup and shutdown logic that brings the three tasks together. I soldered key connections and drew the flowcharts. My teammate worked on label data and inventory updates. We tested the handover together by following one label from the serial reader to the stock count on the LCD.</p></section>
 <section class="notes"><div class="copy"><h2>One label, two stock movements</h2><p>During testing I held one label near the reader and saw the stock change twice. The reader could report the same label again within 120–200 milliseconds. Both reads contained a valid identifier, but our inventory logic interpreted the first as an arrival and the second as a departure. I needed to distinguish a new stock movement from another reading of the label still in front of the sensor.</p><h2>Testing the reader and the sensors</h2><p>I used small test programs before connecting everything. For the reader, I printed the returned bytes in hexadecimal, checked the checksum and read back the item code written to the tag. A GPIO toggle test showed that the cooling fan turned on when its control pin went low. I also checked the motion sensor’s built-in reset delay and shortened the software hold time. We then tested a two-second cooldown that applied only to repeat reads of the same label.</p><section class="code-note"><h3>Inside the code</h3><pre tabindex="0"><code>now = time.time()

@@ -1,11 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A two-floor network for an architecture studio · Communications and Network Engineering — Elsie Siu</title>
-<meta name="description" content="An architecture studio needs to move large CAD files, take video calls and give visiting clients Wi-Fi. Our two-person team proposed a network for ten people on two floors, with space for twenty. The owner works upstairs on 16/F and the shared storage sits downstairs on 15/F, so a basic floor-by-floor division only solves part of the brief."><link rel="stylesheet" href="course-notes.css?v=case-study-2"></head>
-<body><a class="skip" href="#main">Skip to project</a>
-<header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
+<meta name="description" content="An architecture studio needs to move large CAD files, take video calls and give visiting clients Wi-Fi. Our two-person team proposed a network for ten people on two floors, with space for twenty. The owner works upstairs on 16/F and the shared storage sits downstairs on 15/F, so a basic floor-by-floor division only solves part of the brief."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
+<link rel="stylesheet" href="portfolio-header.css">
+<script src="portfolio-header.js" defer></script>
+<!-- /portfolio chrome -->
+</head>
+<body>
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="./#top" aria-label="Elsie Siu home">
+      <span class="ep-brand-mark" aria-hidden="true">E</span>
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <a href="./#school-projects">School projects</a>
+      <a href="./#competitions">Competitions</a>
+      <a href="./#about">About</a>
+      <a href="./#writing">Writing</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <div class="ep-actions">
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">EEE4455 · Semester 4 · November 2025</p><p class="subject">Communications and Network Engineering</p><h1>A two-floor network for an architecture studio</h1><p class="lead">An architecture studio needs to move large CAD files, take video calls and give visiting clients Wi-Fi. Our two-person team proposed a network for ten people on two floors, with space for twenty. The owner works upstairs on 16/F and the shared storage sits downstairs on 15/F, so a basic floor-by-floor division only solves part of the brief.</p><p class="kind">Group design proposal</p></div><figure class="evidence"><a href="course-studio-network-1.webp?v=case-study-2" aria-label="Enlarge image. Diagram redrawn from our proposal. The owner and design team on 16/F need routed access to the NAS on 15/F.">
+<section class="mast"><div><p class="metadata">Semester 4 · November 2025</p><p class="subject">Communications and Network Engineering</p><h1>A two-floor network for an architecture studio</h1><p class="lead">An architecture studio needs to move large CAD files, take video calls and give visiting clients Wi-Fi. Our two-person team proposed a network for ten people on two floors, with space for twenty. The owner works upstairs on 16/F and the shared storage sits downstairs on 15/F, so a basic floor-by-floor division only solves part of the brief.</p><p class="kind">Group design proposal</p></div><figure class="evidence"><a href="course-studio-network-1.webp?v=case-study-2" aria-label="Enlarge image. Diagram redrawn from our proposal. The owner and design team on 16/F need routed access to the NAS on 15/F.">
 <img src="course-studio-network-1.webp?v=case-study-2" width="1080" height="660" decoding="async" alt="Diagram redrawn from our proposal. The owner and design team on 16/F need routed access to the NAS on 15/F."></a><figcaption>Diagram redrawn from our proposal. The owner and design team on 16/F need routed access to the NAS on 15/F.</figcaption></figure></section>
 <section class="role" aria-labelledby="role"><h2 id="role">My work with the team</h2><p>I co-authored the studio network proposal with a teammate. Our deliverable covered the floor layout, device list, routing, storage access and future capacity. We specified how a designer could open a drawing, an intern could read it, and a guest could use Wi-Fi during a meeting. Each task called for a different combination of network access and file permissions.</p></section>
 <section class="notes"><div class="copy"><h2>Who needs access to what?</h2><p>Staff on both floors need the same project files. Interns need to read those files, while guests only need Internet access. At busy times a large upload can compete with a call. This made three distinct requirements for the design: which devices could reach one another, what users could do with the files, and which traffic deserved priority under load.</p><h2>Designing around the studio’s workflow</h2><p>We proposed one staff VLAN per floor and separate VLANs for storage and printers, interns, guests and voice. A Layer 3 core would route between networks using OSPF. Access rules would restrict guest traffic, while NAS permissions would distinguish reading from editing. We also proposed giving voice and video traffic priority when large design files were being transferred.</p></div><figure class="evidence"><a href="course-studio-network-2.webp?v=case-study-2" aria-label="Enlarge image. Access rules redrawn from the proposal. Staff and interns both need file access, with different permissions once they reach the NAS.">

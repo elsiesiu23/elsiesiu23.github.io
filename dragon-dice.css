@@ -1,0 +1,207 @@
+@font-face {
+  font-family: "Dragon Title Pixels";
+  src: url("dragon-title.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.dragon-dice main {
+  --dd-ink: #252b27;
+  --dd-dim: #465241;
+  --dd-rule: #b4af95;
+  --dd-dark: #192421;
+  --dd-fir: #26382e;
+  --dd-gold: #ffd061;
+  --dd-ivory: #fff3d2;
+  --dd-panel: #fff7e4;
+  --dd-frame: #454e3f;
+  --dd-focus: #91301d;
+  --dd-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--dd-ink);
+}
+html[data-theme="dark"] body.dragon-dice main {
+  --dd-ink: #f5eed9;
+  --dd-dim: #d5ceba;
+  --dd-rule: #626b5f;
+  --dd-panel: #29342c;
+  --dd-frame: #a7a786;
+  --dd-focus: #f7c665;
+}
+.dragon-dice main :focus-visible {
+  outline: 3px solid var(--dd-focus);
+  outline-offset: 4px;
+}
+.dragon-dice main .mast {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,.78fr);
+  align-items: center;
+  gap: clamp(1.4rem,4vw,3.4rem);
+  margin: clamp(1.1rem,3.1vw,2.3rem) 0 1.8rem;
+  padding: clamp(1.35rem,4.9vw,3.8rem);
+  background:
+    radial-gradient(ellipse at 94% 14%, #425141 0, transparent 57%),
+    linear-gradient(145deg, #142321, #243830 68%, #323e2a);
+  border: 3px solid #19251e;
+  box-shadow: inset 0 0 0 2px #869072, inset 0 0 0 6px #253329,
+              4px 4px 0 #1a281f50;
+  color: var(--dd-ivory);
+}
+.dragon-dice main .mast::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .28;
+  background-image: radial-gradient(#b2b99d 1px, transparent 1px);
+  background-size: 7px 7px;
+  mask-image: linear-gradient(155deg, transparent 10%, transparent 55%, black 100%);
+}
+.dragon-dice main .mast::after {
+  /* Original 88 × 28 tile. Each horizontal step in the treetops is a pixel ledge. */
+  content: "";
+  position: absolute;
+  inset: auto 7px 7px;
+  height: 3.25rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .6;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='28' viewBox='0 0 88 28' shape-rendering='crispEdges'%3E%3Cpath fill='%23304335' d='M0 28v-6h4v-3h3v-3h3v-3h2v3h3v3h3v3h2v-5h3v-4h3V9h3V5h2v4h3v4h3v4h3v4h5v4h7v3z'/%3E%3Cpath fill='%23182520' d='M0 28v-2h4v-3h3v-3h4v3h3v3h14v-3h3v-4h3v-3h2v3h3v4h2v3h5v-4h3v-4h3v-3h2v-4h2V7h2v4h2v4h2v3h3v4h3v4h6v-3h3v-3h2v-3h2v3h2v3h3v3h2v2z'/%3E%3C/svg%3E") repeat-x bottom left / auto 100%;
+}
+.dragon-dice main .mast > *, .dragon-dice main .notes > * { min-width: 0; }
+.dragon-dice main .metadata {
+  color: #dfd7ab;
+  letter-spacing: .065em;
+  font: 650 .82rem/1.55 var(--dd-mono);
+}
+.dragon-dice main .subject {
+  color: #fbf0d0;
+  margin: .42rem 0 clamp(1.15rem,3.3vw,2.25rem);
+  font-size: .98rem;
+}
+.dragon-dice main .mast h1 {
+  font: 400 clamp(3.25rem,6.4vw,5.6rem)/1.1 "Dragon Title Pixels", var(--dd-mono);
+  font-synthesis: none;
+  text-transform: uppercase;
+  text-wrap: wrap;
+  letter-spacing: -.055em;
+  max-width: 6.6em;
+  margin: 0 0 .32em;
+  color: var(--dd-gold);
+  text-shadow: 0 .065em 0 #995620, .04em .115em 0 #152019;
+}
+.dragon-dice main .lead {
+  max-width: 58ch;
+  color: #fbf3dc;
+  font-size: clamp(1.03rem,1.4vw,1.17rem);
+  line-height: 1.65;
+}
+.dragon-dice main .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  margin: .8rem 0 1.1rem;
+  color: #f4d292;
+  font: 650 .85rem/1.5 var(--dd-mono);
+}
+.dragon-dice main .kind::before {
+  content: "";
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(#9e362b,#9e362b) center / 4px 4px no-repeat,
+    #fff0ce;
+  box-shadow: 2px 2px 0 #91866c;
+}
+.dragon-dice main .evidence a {
+  display: grid;
+  place-items: center;
+  border: 3px solid #28342e;
+  border-radius: 0;
+  min-width: 0;
+  padding: clamp(.95rem,2.1vw,1.6rem);
+  background-color: #353c30;
+  background-image: radial-gradient(ellipse at 50% 52%, #6d714e55, transparent 68%),
+    repeating-conic-gradient(#ced3b408 0 25%, transparent 0 50%);
+  background-size: auto, 8px 8px;
+  box-shadow: inset 0 0 0 2px #82856d, 3px 3px 0 #19251d45;
+}
+.dragon-dice main .evidence a:hover { border-color: #957335; }
+.dragon-dice main .evidence a:focus-visible { outline-color: #bb672b; }
+.dragon-dice main .mast .evidence a { border-color: #bdad77; background-color: #26332d; }
+.dragon-dice main .mast .evidence a:focus-visible { outline-color: #fff1c3; }
+.dragon-dice main .evidence img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 29rem;
+  box-shadow: 3px 4px 0 #111c1d80;
+}
+.dragon-dice main .mast .evidence img { max-height: clamp(20rem,33vw,26rem); }
+.dragon-dice main figcaption {
+  color: var(--dd-dim);
+  font-size: .94rem;
+  line-height: 1.52;
+}
+.dragon-dice main .mast figcaption { color: #eee8d1; }
+.dragon-dice main .role, .dragon-dice main .conclusion {
+  background: var(--dd-panel);
+  color: var(--dd-ink);
+  border: 2px solid var(--dd-frame);
+  border-left: 6px solid var(--dd-frame);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--dd-rule);
+}
+.dragon-dice main h2 {
+  color: var(--dd-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+.dragon-dice main .notes, .dragon-dice main .results { border-top: 2px solid var(--dd-rule); }
+.dragon-dice main .code-note {
+  border: 2px solid var(--dd-frame);
+  border-top-width: 5px;
+  padding: clamp(.9rem,2.3vw,1.45rem);
+  margin-top: .2rem;
+  background: var(--dd-panel);
+}
+.dragon-dice main .code-note h3 { margin: 0 0 .7rem; font: 700 1.04rem/1.4 var(--dd-mono); }
+.dragon-dice main .code-note pre {
+  margin: 0;
+  border-radius: 0;
+  background: #1a2926;
+  color: #fbebbd;
+}
+.dragon-dice main .code-note p { margin: .85rem 0 0; }
+.dragon-dice main .result-images { gap: clamp(1.3rem,3.5vw,2.4rem); }
+.dragon-dice main .result-images .evidence:first-child a { background-color: #534c32; }
+.dragon-dice main .result-images .evidence:nth-child(2) a {
+  background-color: #293742;
+  box-shadow: inset 0 0 0 2px #87949b, 3px 3px 0 #19251d45;
+}
+.dragon-dice main .foot { color: var(--dd-dim); }
+.dragon-dice main .foot a:hover { color: var(--dd-ink); }
+
+@media (max-width: 780px) {
+  .dragon-dice main .mast { grid-template-columns: minmax(0,1fr); gap: 1.15rem; }
+  .dragon-dice main .mast h1 { font-size: clamp(2.75rem,9vw,4.5rem); }
+  .dragon-dice main .kind { margin-bottom: 0; }
+  .dragon-dice main .mast .evidence { width: min(100%,32rem); }
+  .dragon-dice main .mast .evidence img { max-height: 21rem; }
+}
+@media (max-width: 460px) {
+  .dragon-dice main .mast { padding: 1.1rem; }
+  .dragon-dice main .mast h1 { font-size: clamp(2.45rem,10.8vw,3.2rem); }
+  .dragon-dice main .mast::after { height: 2.15rem; }
+  .dragon-dice main .evidence img { max-height: 24rem; }
+}
+@media (forced-colors: active) {
+  .dragon-dice main .mast::before, .dragon-dice main .mast::after { display: none; }
+  .dragon-dice main .mast h1 { text-shadow: none; }
+  .dragon-dice main :focus-visible { outline-color: Highlight; }
+}

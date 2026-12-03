@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-portfolio-page="home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,11 +74,35 @@
     .course-entry:hover,.course-entry:focus-visible {border-color:var(--ink);box-shadow:2px 3px 0 var(--line)}
     @media(max-width:720px){.course-rows{grid-template-columns:minmax(0,1fr)}}
   </style>
+<!-- portfolio chrome -->
+<link rel="stylesheet" href="portfolio-header.css">
+<script src="portfolio-header.js" defer></script>
+<!-- /portfolio chrome -->
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Elsie Siu home"><span class="brand-mark">E</span> Elsie Siu<span aria-hidden="true">.</span></a><nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="#school-projects">School projects</a><a href="#competitions">Competitions</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav><div class="nav-actions"><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle colour theme">◐</button><button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button></div></div></header>
-  <main id="main">
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="#top" aria-label="Elsie Siu home">
+      <span class="ep-brand-mark" aria-hidden="true">E</span>
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <a href="#school-projects">School projects</a>
+      <a href="#competitions">Competitions</a>
+      <a href="#about">About</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="ep-actions">
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
     <div id="top" class="wrap hero"><div><span class="eyebrow">Elsie's maker notebook · Hong Kong</span><h1>I connect<br><em>the dots.</em><small>(and occasionally the wires)</small></h1><p class="hero-copy">I’m Elsie, a Computer & Electronic Engineering student exploring IoT, embedded systems and practical technology. I bring together hands-on engineering, project coordination and clear communication.</p><div class="hero-actions"><a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a><a class="button secondary" href="https://www.linkedin.com/in/elsiesiu/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></div><div class="hero-art" aria-label="Interactive circuit board illustration"><span class="art-label">Tiny experiment #01</span><svg class="doodle" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 12c28-8 52 2 58 27 6 27-19 44-42 36m0 0 13-13M24 75l17 8"/></svg><div class="board"><div class="board-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><button class="signal-button" id="signal-button" type="button">⚡ Ping the circuit</button><div class="art-note" id="signal-note" aria-live="polite">Ideas become real when they work in the world. ↗</div></div></div>
     <div class="ticker"><div class="wrap"><span><b>Focus</b> · IoT & Embedded Systems</span><span>Computer Vision</span><span>System Integration</span><span>Digital Experience</span></div></div>
     <section class="pinboard-section wrap" id="pinboard" aria-labelledby="pinboard-title"><div class="pinboard-intro"><div><span class="index">A little project playground</span><h2 id="pinboard-title">Pull up a project.</h2></div><p>Drag the cards around, then tap one to see the full story. Real project photos can take their place soon.</p></div><div class="pinboard-shell"><div class="pinboard" id="pinboard-canvas"><span class="board-topline">Elsie's workbench / move things around</span><button class="board-reset" id="board-reset" type="button">Reset cards</button><a draggable="false" class="board-card bollard-card" href="bollard.html" aria-label="Open AI-Powered Smart Bollard project page"><span class="board-image"><svg viewBox="0 0 300 200" fill="none" aria-hidden="true"><path d="M20 157h260M56 128l41-58 35 35 37-52 66 75" stroke="#142326" stroke-width="3" stroke-linejoin="round"/><rect x="129" y="58" width="46" height="100" rx="10" fill="#203b3c" stroke="#142326" stroke-width="3"/><rect x="140" y="75" width="24" height="15" rx="3" fill="#c7f46a"/><circle cx="152" cy="116" r="9" fill="#f6a77d"/><path d="M50 39h52m-26-26v52M222 42c12 0 22 10 22 22m-22-39c22 0 39 17 39 39" stroke="#142326" stroke-width="3" stroke-linecap="round"/></svg></span><span class="board-caption"><span>School project</span><strong>AI-Powered Smart Bollard</strong><small>Vision · IoT · Safety</small></span></a><a draggable="false" class="board-card fire-card" href="fire-detection.html" aria-label="Open 5G AIoT Kitchen Fire Detection project page"><span class="board-image"><svg viewBox="0 0 300 200" fill="none" aria-hidden="true"><rect x="42" y="40" width="216" height="133" rx="14" fill="#fffdf8" stroke="#142326" stroke-width="3"/><path d="M42 77h216M72 58h10m13 0h10m13 0h10" stroke="#142326" stroke-width="3" stroke-linecap="round"/><path d="M155 94c15 22-9 26 1 45 11-5 19-18 18-28 22 25 5 47-22 47-25 0-42-23-25-43 0 14 8 22 13 25-7-19 7-26 15-46Z" fill="#f6a77d" stroke="#142326" stroke-width="3"/><path d="M218 105v38m-13-19h26" stroke="#142326" stroke-width="3" stroke-linecap="round"/></svg></span><span class="board-caption"><span>Competition project</span><strong>5G AIoT Kitchen Fire Detection</strong><small>Safety · 2 awards</small></span></a><a draggable="false" class="board-card road-card" href="smart-road-sign.html" aria-label="Open Smart Road Sign project page"><span class="board-image"><svg viewBox="0 0 300 200" fill="none" aria-hidden="true"><path d="M150 163v-50" stroke="#142326" stroke-width="8" stroke-linecap="round"/><path d="M78 75h144l22 29-22 29H78l-22-29 22-29Z" fill="#c7f46a" stroke="#142326" stroke-width="3"/><path d="M100 104h100m-16-15 16 15-16 15" stroke="#142326" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 165h232M64 44c12 0 21 9 21 21m-21-35c20 0 35 15 35 35" stroke="#142326" stroke-width="3" stroke-linecap="round"/></svg></span><span class="board-caption"><span>Competition project</span><strong>Smart Road Sign</strong><small>Smart city · UX</small></span></a></div></div><div class="board-help"><span>Drag with a mouse or finger. Use arrow keys when a card is focused.</span><span>Made to be explored ✳</span></div></section>
@@ -94,12 +118,6 @@
   </main>
   <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Elsie Siu · Built with curiosity.</span><span>Profile details adapted from <a href="https://www.linkedin.com/in/elsiesiu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>. Project illustrations are original.</span></div></footer>
   <script>
-    const root=document.documentElement,theme=document.querySelector('#theme-toggle'),menu=document.querySelector('#menu-toggle'),links=document.querySelector('#nav-links');
-    const stored=localStorage.getItem('elsie-theme');if(stored==='dark'||stored==='light')root.dataset.theme=stored;
-    const updateThemeLabel=()=>theme.setAttribute('aria-label',root.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode');updateThemeLabel();
-    theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('elsie-theme',root.dataset.theme);updateThemeLabel()});
-    menu.addEventListener('click',()=>{const open=links.dataset.open!=='true';links.dataset.open=String(open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu')});
-    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.dataset.open='false';menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')}));
     const pinboard=document.querySelector('#pinboard-canvas'),pinCards=[...pinboard.querySelectorAll('.board-card')];
     function placeCard(card, left, top) {
       const maxLeft = pinboard.clientWidth - card.offsetWidth;

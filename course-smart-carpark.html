@@ -1,11 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smart Carpark Management and Environmental Monitoring System · Internet-of-Things and Sensor Technology — Elsie Siu</title>
-<meta name="description" content="Our team built a scale car park with an entrance and exit, three parking spaces and an EV charging bay. Different controllers reported occupancy, environmental conditions, hazards and energy use to a shared dashboard. My part starts at the barrier. When a vehicle arrives, the gate needs an access decision. While a camera image is being processed, the system still needs to respond to a visitor or a vehicle trying to leave."><link rel="stylesheet" href="course-notes.css?v=case-study-2"></head>
-<body><a class="skip" href="#main">Skip to project</a>
-<header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
+<meta name="description" content="Our team built a scale car park with an entrance and exit, three parking spaces and an EV charging bay. Different controllers reported occupancy, environmental conditions, hazards and energy use to a shared dashboard. My part starts at the barrier. When a vehicle arrives, the gate needs an access decision. While a camera image is being processed, the system still needs to respond to a visitor or a vehicle trying to leave."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
+<link rel="stylesheet" href="portfolio-header.css">
+<script src="portfolio-header.js" defer></script>
+<!-- /portfolio chrome -->
+</head>
+<body>
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="./#top" aria-label="Elsie Siu home">
+      <span class="ep-brand-mark" aria-hidden="true">E</span>
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <a href="./#school-projects">School projects</a>
+      <a href="./#competitions">Competitions</a>
+      <a href="./#about">About</a>
+      <a href="./#writing">Writing</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <div class="ep-actions">
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">EEE4464 · Semester 6 · July 2026</p><p class="subject">Internet-of-Things and Sensor Technology</p><h1>Smart Carpark Management and Environmental Monitoring System</h1><p class="lead">Our team built a scale car park with an entrance and exit, three parking spaces and an EV charging bay. Different controllers reported occupancy, environmental conditions, hazards and energy use to a shared dashboard. My part starts at the barrier. When a vehicle arrives, the gate needs an access decision. While a camera image is being processed, the system still needs to respond to a visitor or a vehicle trying to leave.</p><p class="kind">Group prototype</p></div><figure class="evidence"><a href="course-smart-carpark-1.webp?v=case-study-2" aria-label="Enlarge image. Our group prototype. The entrance is on the lower deck alongside the parking and environmental sensing modules.">
+<section class="mast"><div><p class="metadata">Semester 6 · July 2026</p><p class="subject">Internet-of-Things and Sensor Technology</p><h1>Smart Carpark Management and Environmental Monitoring System</h1><p class="lead">Our team built a scale car park with an entrance and exit, three parking spaces and an EV charging bay. Different controllers reported occupancy, environmental conditions, hazards and energy use to a shared dashboard. My part starts at the barrier. When a vehicle arrives, the gate needs an access decision. While a camera image is being processed, the system still needs to respond to a visitor or a vehicle trying to leave.</p><p class="kind">Group prototype</p></div><figure class="evidence"><a href="course-smart-carpark-1.webp?v=case-study-2" aria-label="Enlarge image. Our group prototype. The entrance is on the lower deck alongside the parking and environmental sensing modules.">
 <img src="course-smart-carpark-1.webp?v=case-study-2" width="2000" height="1500" decoding="async" alt="Our group prototype. The entrance is on the lower deck alongside the parking and environmental sensing modules."></a><figcaption>Our group prototype. The entrance is on the lower deck alongside the parking and environmental sensing modules.</figcaption></figure></section>
 <section class="role" aria-labelledby="role"><h2 id="role">My contribution</h2><p>I developed the gate controller, the camera controller and the Python service that reads licence plates. I connected the gate servo, entry and exit sensors, RFID reader and visitor button. I trained the plate detector in Roboflow, used EasyOCR to read the characters and helped integrate our team’s MQTT messages into the dashboard. The parking-space, environmental and energy readings on that dashboard came from my teammates’ subsystems.</p></section>
 <section class="notes"><div class="copy"><h2>Sharing a board with the camera</h2><p>I considered putting the gate and camera on one ESP32-S3 board. Capturing and uploading an image takes memory and time, while the gate has to keep reading its sensors. Boards sold under similar camera model names also had different pin mappings and memory configurations. A separate issue only appeared when the hardware ran together. The servo’s brief current surge as it started moving could upset the controller.</p><h2>Separating the gate and the camera</h2><p>I tested the camera, external memory, Wi-Fi and a simple camera server first. I then gave the barrier to an ESP32-WROOM-32 and image capture to an ESP32-S3-CAM. A request ID connects an arrival to its JPEG, recognition result and dashboard record. In Python I tried several versions of the plate crop, including grayscale, sharpened and thresholded images. If the detector missed the plate, I also tried a fixed crop from the lower part of the frame.</p><section class="code-note"><h3>Inside the code</h3><pre tabindex="0"><code>region = detect_plate(frame)

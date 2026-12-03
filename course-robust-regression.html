@@ -1,11 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data analytics: insight extraction from projectile motion · Artificial Intelligence and Big Data — Elsie Siu</title>
-<meta name="description" content="Our group worked with 1,200 measured points. Most of the visible structure looked like an arc, but a tight cluster sat well below its middle. We compared two ways to fit a curve and asked how we would know which one described the data better."><link rel="stylesheet" href="course-notes.css?v=case-study-2"></head>
-<body><a class="skip" href="#main">Skip to project</a>
-<header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
+<meta name="description" content="Our group worked with 1,200 measured points. Most of the visible structure looked like an arc, but a tight cluster sat well below its middle. We compared two ways to fit a curve and asked how we would know which one described the data better."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
+<link rel="stylesheet" href="portfolio-header.css">
+<script src="portfolio-header.js" defer></script>
+<!-- /portfolio chrome -->
+</head>
+<body>
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="./#top" aria-label="Elsie Siu home">
+      <span class="ep-brand-mark" aria-hidden="true">E</span>
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <a href="./#school-projects">School projects</a>
+      <a href="./#competitions">Competitions</a>
+      <a href="./#about">About</a>
+      <a href="./#writing">Writing</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <div class="ep-actions">
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">EEE4463 · Semester 5 · April 2026</p><p class="subject">Artificial Intelligence and Big Data</p><h1>Data analytics: insight extraction from projectile motion</h1><p class="lead">Our group worked with 1,200 measured points. Most of the visible structure looked like an arc, but a tight cluster sat well below its middle. We compared two ways to fit a curve and asked how we would know which one described the data better.</p><p class="kind">Group data analysis</p></div><figure class="evidence"><a href="course-robust-regression-4.webp?v=case-study-2" aria-label="Enlarge image. The original measurements before fitting either model. The second cluster is already visible in the raw data.">
+<section class="mast"><div><p class="metadata">Semester 5 · April 2026</p><p class="subject">Artificial Intelligence and Big Data</p><h1>Data analytics: insight extraction from projectile motion</h1><p class="lead">Our group worked with 1,200 measured points. Most of the visible structure looked like an arc, but a tight cluster sat well below its middle. We compared two ways to fit a curve and asked how we would know which one described the data better.</p><p class="kind">Group data analysis</p></div><figure class="evidence"><a href="course-robust-regression-4.webp?v=case-study-2" aria-label="Enlarge image. The original measurements before fitting either model. The second cluster is already visible in the raw data.">
 <img src="course-robust-regression-4.webp?v=case-study-2" width="791" height="573" decoding="async" loading="lazy" alt="The original measurements before fitting either model. The second cluster is already visible in the raw data."></a><figcaption>The original measurements before fitting either model. The second cluster is already visible in the raw data.</figcaption></figure></section>
 <section class="role" aria-labelledby="role"><h2 id="role">My work with the team</h2><p>I co-authored the group study comparing a polynomial regression baseline with RANSAC. Our shared work included plotting the measurements, inspecting residuals and interpreting the error scores. The part of that analysis I can explain most clearly is the evaluation. Before recommending a model, I want to be able to point to the observations responsible for its score.</p></section>
 <section class="notes"><div class="copy"><h2>The baseline missed a pattern</h2><p>Our first fit looked plausible from a distance. When we plotted it against all the points, the curve dipped towards the low cluster. The histogram of residuals gave us a second clue. Some observations were much further from the fit than the main spread of errors. One average could hide the fact that the errors had structure.</p><h2>Comparing two fits on the same data</h2><p>We kept the same data for both comparisons. The baseline fitted all observations, while RANSAC looked for a group of points consistent with the same curve. We used a fixed random seed to make runs reproducible. Plotting the fitted curve over the original scatter helped us see which observations were treated as unusual and whether those observations formed a pattern.</p><section class="code-note"><h3>Inside the code</h3><pre tabindex="0"><code>residual = prediction - y

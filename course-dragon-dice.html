@@ -1,12 +1,38 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-portfolio-page="dragon-dice"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dragon Dice · Object-oriented and Mobile Device Programming — Elsie Siu</title>
-<meta name="description" content="Dragon Dice is our team’s Android game. The player names a hero, rolls two dice against dragons and earns coins to unlock equipment. Two people playing the same level can see different scenery because the game uses current Hong Kong weather. I built the weather integration that makes that change visible."><link rel="stylesheet" href="course-notes.css?v=case-study-2"></head>
-<body><a class="skip" href="#main">Skip to project</a>
-<header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
+<meta name="description" content="Dragon Dice is our team’s Android game. The player names a hero, rolls two dice against dragons and earns coins to unlock equipment. Two people playing the same level can see different scenery because the game uses current Hong Kong weather. I built the weather integration that makes that change visible."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
+<link rel="stylesheet" href="dragon-dice.css">
+<link rel="stylesheet" href="portfolio-header.css">
+<script src="portfolio-header.js" defer></script>
+<!-- /portfolio chrome -->
+</head>
+<body class="dragon-dice">
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="./#top" aria-label="Elsie Siu home">
+      <span class="ep-brand-mark" aria-hidden="true">E</span>
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <a href="./#school-projects">School projects</a>
+      <a href="./#competitions">Competitions</a>
+      <a href="./#about">About</a>
+      <a href="./#writing">Writing</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <div class="ep-actions">
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">EEE3457 · Semester 3 · July 2025</p><p class="subject">Object-oriented and Mobile Device Programming</p><h1>Dragon Dice</h1><p class="lead">Dragon Dice is our team’s Android game. The player names a hero, rolls two dice against dragons and earns coins to unlock equipment. Two people playing the same level can see different scenery because the game uses current Hong Kong weather. I built the weather integration that makes that change visible.</p><p class="kind">Group Android game</p></div><figure class="evidence"><a href="course-dragon-dice-3.webp?v=case-study-2" aria-label="Enlarge image. The team’s opening screen introduces Dragon Dice before the player names a hero and enters the weather-aware battle scene.">
-<img src="course-dragon-dice-3.webp?v=case-study-2" width="1120" height="2400" decoding="async" loading="lazy" alt="The team’s opening screen introduces Dragon Dice before the player names a hero and enters the weather-aware battle scene."></a><figcaption>The team’s opening screen introduces Dragon Dice before the player names a hero and enters the weather-aware battle scene.</figcaption></figure></section>
+<section class="mast"><div><p class="metadata">Semester 3 · July 2025</p><p class="subject">Object-oriented and Mobile Device Programming</p><h1>Dragon Dice</h1><p class="lead">Dragon Dice is our team’s Android game. The player names a hero, rolls two dice against dragons and earns coins to unlock equipment. Two people playing the same level can see different scenery because the game uses current Hong Kong weather. I built the weather integration that makes that change visible.</p><p class="kind">Group Android game</p></div><figure class="evidence"><a href="course-dragon-dice-3.webp?v=case-study-2" aria-label="Enlarge image. The team’s opening screen introduces Dragon Dice before the player names a hero and enters the weather-aware battle scene.">
+<img src="course-dragon-dice-3.webp?v=case-study-2" width="1120" height="2400" decoding="async" fetchpriority="high" alt="The team’s opening screen introduces Dragon Dice before the player names a hero and enters the weather-aware battle scene."></a><figcaption>The team’s opening screen introduces Dragon Dice before the player names a hero and enters the weather-aware battle scene.</figcaption></figure></section>
 <section class="role" aria-labelledby="role"><h2 id="role">My contribution</h2><p>I worked on the connection between the weather service and the game screen. I compared providers, tried the Google Weather API for Hong Kong, and tested how to turn its response into the correct Android background. In our demonstration I walked through the weather behaviour alongside the game’s health bar and coin display.</p></section>
 <section class="notes"><div class="copy"><h2>Getting the right weather</h2><p>Several services I tried offered forecasts, imposed limits or did not return the current condition I needed. A plausible forecast would still be the wrong input for a scene meant to reflect the weather now. Once I chose a provider, I still had to get a request working on the device and check which value in the response described the condition.</p><h2>Connecting a web response to a game scene</h2><p>I used Android’s Internet permission and OkHttp to make an asynchronous request. In my weather prototype, the first request runs on launch and a handler schedules another every ten minutes. The response handler reads weatherCondition.type from the JSON. I used the debug output to distinguish a connection failure, an HTTP error and a response whose structure the parser could not read.</p></div><section class="code-note"><h3>Inside the code</h3><pre tabindex="0"><code>runOnUiThread(() -&gt; {
     if (type.contains(&quot;RAIN&quot;)) {

@@ -1,11 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>An op-amp circuit for Vz = Vx / Vy · Analogue and Digital Electronics — Elsie Siu</title>
-<meta name="description" content="Our two-person project asked whether a circuit could divide two input voltages using op-amps. We took advantage of an identity I could check on paper: subtracting the logarithms of two positive numbers gives the logarithm of their ratio. The design challenge was to carry that calculation through a chain of real-component models in LTspice and obtain the right output voltage over a range of inputs."><link rel="stylesheet" href="course-notes.css?v=case-study-2"></head>
-<body><a class="skip" href="#main">Skip to project</a>
-<header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
+<meta name="description" content="Our two-person project asked whether a circuit could divide two input voltages using op-amps. We took advantage of an identity I could check on paper: subtracting the logarithms of two positive numbers gives the logarithm of their ratio. The design challenge was to carry that calculation through a chain of real-component models in LTspice and obtain the right output voltage over a range of inputs."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
+<link rel="stylesheet" href="portfolio-header.css">
+<script src="portfolio-header.js" defer></script>
+<!-- /portfolio chrome -->
+</head>
+<body>
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="./#top" aria-label="Elsie Siu home">
+      <span class="ep-brand-mark" aria-hidden="true">E</span>
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <a href="./#school-projects">School projects</a>
+      <a href="./#competitions">Competitions</a>
+      <a href="./#about">About</a>
+      <a href="./#writing">Writing</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <div class="ep-actions">
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">EEE3459 · Semester 2 · April 2025</p><p class="subject">Analogue and Digital Electronics</p><h1>An op-amp circuit for Vz = Vx / Vy</h1><p class="lead">Our two-person project asked whether a circuit could divide two input voltages using op-amps. We took advantage of an identity I could check on paper: subtracting the logarithms of two positive numbers gives the logarithm of their ratio. The design challenge was to carry that calculation through a chain of real-component models in LTspice and obtain the right output voltage over a range of inputs.</p><p class="kind">Group simulation</p></div><figure class="evidence"><a href="course-analogue-divider-1.webp?v=case-study-2" aria-label="Enlarge image. Our LTspice schematic. The two diode-feedback input stages are on the left. The green stage on the right is the non-inverting amplifier whose gain I adjusted.">
+<section class="mast"><div><p class="metadata">Semester 2 · April 2025</p><p class="subject">Analogue and Digital Electronics</p><h1>An op-amp circuit for Vz = Vx / Vy</h1><p class="lead">Our two-person project asked whether a circuit could divide two input voltages using op-amps. We took advantage of an identity I could check on paper: subtracting the logarithms of two positive numbers gives the logarithm of their ratio. The design challenge was to carry that calculation through a chain of real-component models in LTspice and obtain the right output voltage over a range of inputs.</p><p class="kind">Group simulation</p></div><figure class="evidence"><a href="course-analogue-divider-1.webp?v=case-study-2" aria-label="Enlarge image. Our LTspice schematic. The two diode-feedback input stages are on the left. The green stage on the right is the non-inverting amplifier whose gain I adjusted.">
 <img src="course-analogue-divider-1.webp?v=case-study-2" width="1600" height="725" decoding="async" alt="Our LTspice schematic. The two diode-feedback input stages are on the left. The green stage on the right is the non-inverting amplifier whose gain I adjusted."></a><figcaption>Our LTspice schematic. The two diode-feedback input stages are on the left. The green stage on the right is the non-inverting amplifier whose gain I adjusted.</figcaption></figure></section>
 <section class="role" aria-labelledby="role"><h2 id="role">My contribution</h2><p>I planned the circuit architecture, drew the signal-flow diagram and worked through the equations for each stage. My teammate selected components and drew the LTspice schematic. I used the derivation to help debug the simulation and adjust the output gain. I also investigated two possible applications: comparing a gas sensor with a reference level, and comparing reflected infrared light with a reference signal in an automatic tap.</p></section>
 <section class="notes"><div class="copy"><h2>Why the output flattened</h2><p>With the denominator fixed, increasing the numerator should keep increasing the output at a steady rate. In an early simulation the output began to flatten at the higher input voltages. The algebra still predicted a rising line, so I suspected that a gain stage was running out of output range. That gave me something specific to change and test in the model.</p><h2>Following the voltage through the circuit</h2><p>I followed the two inputs from their logarithmic amplifiers into the subtractor, then through the anti-log and polarity-correction stages. I changed the feedback resistor values in the final non-inverting amplifier to lower its gain and reran the input sweep at different settings. I kept one gain stage after the inverter and checked how closely the resulting output followed the ratio I had calculated.</p></div><figure class="evidence"><a href="course-analogue-divider-3.webp?v=case-study-2" aria-label="Enlarge image. My signal-flow diagram translates the division formula into circuit stages. The two input paths meet at the difference amplifier.">

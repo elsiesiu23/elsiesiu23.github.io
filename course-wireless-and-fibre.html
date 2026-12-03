@@ -1,11 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wireless and optical fibre transmission · Telecommunications Technology — Elsie Siu</title>
-<meta name="description" content="Our team designed a 5 km wireless link at 5.8 GHz and a long-distance optical fibre link. The client’s proposed fibre route was 20% longer than the 109 km reference distance in our model. Could we carry the signal over 130.8 km and still give the receiver enough margin to distinguish a one from a zero?"><link rel="stylesheet" href="course-notes.css?v=case-study-2"></head>
-<body><a class="skip" href="#main">Skip to project</a>
-<header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
+<meta name="description" content="Our team designed a 5 km wireless link at 5.8 GHz and a long-distance optical fibre link. The client’s proposed fibre route was 20% longer than the 109 km reference distance in our model. Could we carry the signal over 130.8 km and still give the receiver enough margin to distinguish a one from a zero?"><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
+<link rel="stylesheet" href="portfolio-header.css">
+<script src="portfolio-header.js" defer></script>
+<!-- /portfolio chrome -->
+</head>
+<body>
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="./#top" aria-label="Elsie Siu home">
+      <span class="ep-brand-mark" aria-hidden="true">E</span>
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <a href="./#school-projects">School projects</a>
+      <a href="./#competitions">Competitions</a>
+      <a href="./#about">About</a>
+      <a href="./#writing">Writing</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+    <div class="ep-actions">
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">EEE3460 · Semester 3 · July 2025</p><p class="subject">Telecommunications Technology</p><h1>Wireless and optical fibre transmission</h1><p class="lead">Our team designed a 5 km wireless link at 5.8 GHz and a long-distance optical fibre link. The client’s proposed fibre route was 20% longer than the 109 km reference distance in our model. Could we carry the signal over 130.8 km and still give the receiver enough margin to distinguish a one from a zero?</p><p class="kind">Group link design</p></div><figure class="evidence"><a href="course-wireless-and-fibre-1.webp?v=case-study-2" aria-label="Enlarge image. The optical block diagram I drew. Follow the signal from the 1550 nm laser and modulator through the fibre link to the PIN receiver.">
+<section class="mast"><div><p class="metadata">Semester 3 · July 2025</p><p class="subject">Telecommunications Technology</p><h1>Wireless and optical fibre transmission</h1><p class="lead">Our team designed a 5 km wireless link at 5.8 GHz and a long-distance optical fibre link. The client’s proposed fibre route was 20% longer than the 109 km reference distance in our model. Could we carry the signal over 130.8 km and still give the receiver enough margin to distinguish a one from a zero?</p><p class="kind">Group link design</p></div><figure class="evidence"><a href="course-wireless-and-fibre-1.webp?v=case-study-2" aria-label="Enlarge image. The optical block diagram I drew. Follow the signal from the 1550 nm laser and modulator through the fibre link to the PIN receiver.">
 <img src="course-wireless-and-fibre-1.webp?v=case-study-2" width="2000" height="393" decoding="async" alt="The optical block diagram I drew. Follow the signal from the 1550 nm laser and modulator through the fibre link to the PIN receiver."></a><figcaption>The optical block diagram I drew. Follow the signal from the 1550 nm laser and modulator through the fibre link to the PIN receiver.</figcaption></figure></section>
 <section class="role" aria-labelledby="role"><h2 id="role">My contribution</h2><p>I drew the optical signal path from the laser transmitter to the receiver, wrote the fibre power budget and analysed our group’s OptiPerformer results for the report. I also coordinated progress across the wireless and optical parts. One teammate ran the fibre simulations. My responsibility was to connect the plots to specific component choices and explain what we could recommend to the client.</p></section>
 <section class="notes"><div class="copy"><h2>What changed on the longer route</h2><p>The original 10 Gbps simulation at 130.8 km had a Q factor of 4.84, below the project target of 6. The eye diagram shows the received pulses spreading into the gap where the receiver has to make its decision. I went back through the budget to find a loss we could realistically reduce while keeping conservative allowances for the other components.</p><h2>Revisiting the loss budget</h2><p>I checked splicer and connector data sheets with my teammates. We kept a 0.5 dB allowance per connector and revised the three splice allowances from 0.25 to 0.10 dB each, based on a Fujikura splicer. This took the modelled component loss from 2.75 to 2.30 dB. We then evaluated a 1 dB increase in transmitter power, from 3.291 to 4.291 dBm.</p></div><figure class="evidence"><a href="course-wireless-and-fibre-2.webp?v=case-study-2" aria-label="Enlarge image. Original 10 Gbps simulation over 130.8 km. The eye is nearly closed and the analysis panel reports a Q factor of 4.84.">
