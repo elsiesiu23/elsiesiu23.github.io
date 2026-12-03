@@ -36,7 +36,7 @@ figcaption {margin:.65rem .2rem 0;line-height:1.45}
 .net-floor,.net-access {border:1px solid #a6b6aa;border-radius:8px;padding:.7rem 1rem;display:flex;gap:.8rem;background:#dce8df}
 .net-core {border-left:2px dashed #738d7c;margin-left:2em;padding:.65rem 1rem;font-size:.88em}
 .net-access {margin-top:1rem;background:#f2e2c4;border-color:#c7ad7b}
-@media(max-width:780px){.wrap{width:min(100% - 2rem,610px)}.mast,.notes{grid-template-columns:1fr}.notes{gap:.5rem}.mast{gap:1.5rem}.evidence img{max-height:330px}.foot{align-items:start}}
+@media(max-width:780px){.wrap{width:min(100% - 2rem,610px)}.mast,.notes{grid-template-columns:minmax(0,1fr)}.notes{gap:.5rem}.mast{gap:1.5rem}.evidence img{max-height:330px}.foot{align-items:start}}
 
 /* A case study reads in the same order on the workbench and on a phone. */
 .role {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:2rem;align-items:baseline;padding:clamp(1.3rem,3vw,2.25rem);background:var(--card);border:1px solid var(--line);border-left:5px solid #446651;border-radius:4px 16px 16px 4px;margin-bottom:2.5rem}
