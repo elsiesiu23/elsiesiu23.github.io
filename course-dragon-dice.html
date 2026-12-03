@@ -1,8 +1,16 @@
 <!doctype html>
-<html lang="en" data-portfolio-page="dragon-dice"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dragon Dice · Object-oriented and Mobile Device Programming — Elsie Siu</title>
-<meta name="description" content="Dragon Dice is our team’s Android game. The player names a hero, rolls two dice against dragons and earns coins to unlock equipment. Two people playing the same level can see different scenery because the game uses current Hong Kong weather. I built the weather integration that makes that change visible."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
+<html lang="en" data-portfolio-page="dragon-dice">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Dragon Dice · Object-oriented and Mobile Device Programming — Elsie Siu</title>
+  <meta name="description" content="Inside Dragon Dice, an Android game with original artwork by Elsie Siu and a battle scene that changes with Hong Kong’s weather.">
+  <link rel="stylesheet" href="course-notes.css?v=case-study-2">
+<!-- portfolio chrome -->
+<link rel="preload" as="image" href="dd-opening-forest.webp">
 <link rel="stylesheet" href="dragon-dice.css">
+<link rel="stylesheet" href="dragon-world.css">
+<script src="dragon-game.js" defer></script>
 <link rel="stylesheet" href="portfolio-header.css">
 <script src="portfolio-header.js" defer></script>
 <!-- /portfolio chrome -->
@@ -31,19 +39,112 @@
   </div>
 </header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">Semester 3 · July 2025</p><p class="subject">Object-oriented and Mobile Device Programming</p><h1>Dragon Dice</h1><p class="lead">Dragon Dice is our team’s Android game. The player names a hero, rolls two dice against dragons and earns coins to unlock equipment. Two people playing the same level can see different scenery because the game uses current Hong Kong weather. I built the weather integration that makes that change visible.</p><p class="kind">Group Android game</p></div><figure class="evidence"><a href="course-dragon-dice-3.webp?v=case-study-2" aria-label="Enlarge image. The team’s opening screen introduces Dragon Dice before the player names a hero and enters the weather-aware battle scene.">
-<img src="course-dragon-dice-3.webp?v=case-study-2" width="1120" height="2400" decoding="async" fetchpriority="high" alt="The team’s opening screen introduces Dragon Dice before the player names a hero and enters the weather-aware battle scene."></a><figcaption>The team’s opening screen introduces Dragon Dice before the player names a hero and enters the weather-aware battle scene.</figcaption></figure></section>
-<section class="role" aria-labelledby="role"><h2 id="role">My contribution</h2><p>I worked on the connection between the weather service and the game screen. I compared providers, tried the Google Weather API for Hong Kong, and tested how to turn its response into the correct Android background. In our demonstration I walked through the weather behaviour alongside the game’s health bar and coin display.</p></section>
-<section class="notes"><div class="copy"><h2>Getting the right weather</h2><p>Several services I tried offered forecasts, imposed limits or did not return the current condition I needed. A plausible forecast would still be the wrong input for a scene meant to reflect the weather now. Once I chose a provider, I still had to get a request working on the device and check which value in the response described the condition.</p><h2>Connecting a web response to a game scene</h2><p>I used Android’s Internet permission and OkHttp to make an asynchronous request. In my weather prototype, the first request runs on launch and a handler schedules another every ten minutes. The response handler reads weatherCondition.type from the JSON. I used the debug output to distinguish a connection failure, an HTTP error and a response whose structure the parser could not read.</p></div><section class="code-note"><h3>Inside the code</h3><pre tabindex="0"><code>runOnUiThread(() -&gt; {
-    if (type.contains(&quot;RAIN&quot;)) {
+  <section class="mast" aria-labelledby="dragon-title">
+    <div>
+      <p class="metadata">Semester 3 · July 2025</p>
+      <p class="subject">Object-oriented and Mobile Device Programming</p>
+      <h1 id="dragon-title">Dragon Dice</h1>
+      <p class="lead">Roll two dice, face a dragon and earn your next weapon. In our Android game, the forest changes with the weather in Hong Kong. I created the game artwork and wrote the code that decides which sky the player sees.</p>
+      <p class="kind">Group Android game</p>
+    </div>
+    <div class="dd-hero-art" aria-hidden="true"></div>
+  </section>
+  <section class="role" aria-labelledby="role">
+    <h2 id="role">My contribution</h2>
+    <div><p>I created the dragons, dice, icons and scenery. For the weather feature, I set up access to Google’s Weather API and connected the response to the battle background in Android. In our demonstration, I showed the scene changing while the dice, health bar and coins stayed in place.</p>
+    <nav class="dd-story-links" aria-label="Explore this project"><a href="#game-interface">Game screens</a><a href="#game-art">Original artwork</a><a href="#weather-system">Weather code</a></nav></div>
+  </section>
+  <section id="game-interface" class="dragon-interface" aria-labelledby="dd-interface-title">
+  <h2 id="dd-interface-title">Playing through Dragon Dice</h2>
+  <ol class="dd-game-stages">
+    <li><h3>Name the hero</h3><p>The title zooms in as the music starts. Tap the opening screen to enter a name, or leave the field empty to play as “Hero”. The name then appears above the battle. We used Android’s <code>SharedPreferences</code> to remember a named player for the next round.</p></li>
+    <li><h3>Roll an attack</h3><p>Two dice show the roll. Their sum determines the sword’s damage, and rolling a pair doubles it. For example, a three and a three deal 12 damage with the sword. The dragon’s health bar shows what remains, starting at 24 points in the first level and 48 in the second. Each level has two animated dragon designs.</p></li>
+    <li><h3>Spend the first 100 coins</h3><p>The player starts with a sword and an empty purse. Winning the first level earns exactly enough to buy the bow. Buying it takes the balance back to zero and unlocks a choice of weapons. The bow doubles the sword’s damage for the same roll, so that same pair of threes now deals 24.</p></li>
+    <li><h3>Return after victory</h3><p>Clearing the second level opens the victory screen. Tapping it returns to the title. On a repeat run, a named player can go straight back into battle with the bow they unlocked. Leaving the name blank takes the player through the name screen again.</p></li>
+  </ol>
+  <div class="dd-screen-gallery dd-art-gallery">
+    <figure class="evidence dd-art-item"><a href="course-dragon-dice-3.webp" aria-label="Enlarge the Dragon Dice opening screen"><img src="course-dragon-dice-3.webp" width="1120" height="2400" decoding="async" loading="lazy" alt="The Dragon Dice logo over a forest clearing, with a prompt to tap the screen."></a><figcaption>The game opens in the forest. Tap the title screen to name the hero.</figcaption></figure>
+    <figure class="dd-art-item"><a href="dd-ui-name.webp" aria-label="Enlarge the character naming screen"><img src="dd-ui-name.webp" width="560" height="1200" loading="lazy" decoding="async" alt="A dragon and die sit above the name field on a sunlit forest scene."></a><figcaption>The name box sits between the game logo and the start button.</figcaption></figure>
+    <figure class="dd-art-item"><a href="dd-ui-weapons.webp" aria-label="Enlarge the weapon inventory screen"><img src="dd-ui-weapons.webp" width="560" height="1200" loading="lazy" decoding="async" alt="The sword is marked as equipped. The dimmed bow row displays its 100-coin price."></a><figcaption>Before the first victory, the inventory shows the equipped sword and the cost of the locked bow.</figcaption></figure>
+    <figure class="dd-art-item"><a href="dd-ui-victory.webp" aria-label="Enlarge the victory screen"><img src="dd-ui-victory.webp" width="560" height="1200" loading="lazy" decoding="async" alt="Two illustrated dragons frame a Chinese message congratulating the hero for protecting the village."></a><figcaption>The final message thanks the player for protecting the village and unlocks another run.</figcaption></figure>
+  </div>
+</section>
+
+  <section class="dd-art-section" id="game-art" aria-labelledby="dd-art-title">
+    <h2 id="dd-art-title">The artwork behind the game</h2>
+    <p>Both first-level dragons have the same raised claw and spread wings. I used slate blue for one and deep red for the other. On the title screen, the dragon’s head sits beside two dice, so the first image already shows what the player will do.</p>
+    <div class="dd-art-gallery dd-sprite-gallery">
+      <figure class="dd-art-item"><a href="dd-dragon-slate.webp" aria-label="Enlarge the slate dragon artwork"><img src="dd-dragon-slate.webp" width="600" height="521" alt="Slate-coloured dragon with small front claws, swept-back wings and an amber eye." loading="lazy" decoding="async"></a><figcaption>First-level dragon, slate version</figcaption></figure>
+      <figure class="dd-art-item"><a href="dd-dragon-red.webp" aria-label="Enlarge the red dragon artwork"><img src="dd-dragon-red.webp" width="490" height="426" alt="Deep red dragon with spread wings, one raised claw and a curled tail." loading="lazy" decoding="async"></a><figcaption>First-level dragon, red version</figcaption></figure>
+      <figure class="dd-art-item"><a href="dd-game-logo.webp" aria-label="Enlarge the Dragon Dice logo"><img src="dd-game-logo.webp" width="390" height="358" alt="A dark dragon, two ivory dice and the gold Dragon Dice wordmark." loading="lazy" decoding="async"></a><figcaption>Game logo</figcaption></figure>
+    </div>
+    <details class="dd-source-skies">
+      <summary>See the two original battle backgrounds</summary>
+      <div class="dd-art-gallery">
+        <figure class="dd-art-item"><a href="dd-sunset-forest.webp" aria-label="Enlarge the original sunset artwork"><img src="dd-sunset-forest.webp" width="720" height="1280" alt="A pale sunlit canopy above a warm golden forest floor." decoding="async" loading="lazy"></a><figcaption>The sunset artwork behind the dragon and the dice controls.</figcaption></figure>
+        <figure class="dd-art-item"><a href="dd-rain-forest.webp" aria-label="Enlarge the original rainy artwork"><img src="dd-rain-forest.webp" width="720" height="1280" alt="Diagonal rain across the dark forest canopy above a dim clearing." decoding="async" loading="lazy"></a><figcaption>The same clearing in rain, with a darker sky above the controls.</figcaption></figure>
+      </div>
+    </details>
+  </section>
+  <section id="weather-system" class="dragon-weather" aria-labelledby="dd-weather-title">
+  <h2 id="dd-weather-title">How Hong Kong weather changes the battle</h2>
+  <p>I wanted the sky behind the dragon to reflect what was happening in Hong Kong when someone opened the game. I tried several weather services. Some imposed request limits, and others gave me a forecast when I needed a current observation. I set up the Google developer account and Weather API access, then tested a current-conditions request for fixed Hong Kong coordinates before wiring it into Android.</p>
+  <h3>From one request to two scenes</h3>
+  <p>In my Java prototype, <code>onCreate()</code> requests the current conditions as soon as the screen opens. An Android <code>Handler</code> schedules another request every ten minutes. I added the <code>INTERNET</code> permission to the manifest and used OkHttp’s asynchronous callback so that waiting for the service would leave the game controls responsive.</p>
+  <pre tabindex="0" aria-label="Java excerpt selecting the battle background"><code>JSONObject weatherCondition = jsonObject.getJSONObject("weatherCondition");
+String type = weatherCondition.getString("type");
+
+runOnUiThread(() -&gt; {
+    if (type.contains("RAIN")) {
         backgroundImageView.setImageResource(R.drawable.rainy_background);
     } else {
         backgroundImageView.setImageResource(R.drawable.sunny_background);
     }
-});</code></pre><p>From my weather prototype, after parsing a successful response. The OkHttp callback receives the data off the UI thread. runOnUiThread moves the ImageView update onto Android’s main thread. The two branches translate a weather condition into the artwork the player sees.</p></section></section>
-<section class="results"><div class="result-copy"><h2>The same level in two conditions</h2><p>The sunny and rainy captures show the same first level, so the background change is easy to compare. The code assigns the rainy illustration when the condition contains RAIN. Other successfully parsed conditions use the sunset scene. The dice controls and health bar stay in place while the artwork changes.</p></div><div class="result-images"><figure class="evidence"><a href="course-dragon-dice-1.webp?v=case-study-2" aria-label="Enlarge image. First-level game screen using the sunset background for a non-rain condition. The dice and health bar remain available.">
-<img src="course-dragon-dice-1.webp?v=case-study-2" width="1120" height="2400" decoding="async" alt="First-level game screen using the sunset background for a non-rain condition. The dice and health bar remain available."></a><figcaption>First-level game screen using the sunset background for a non-rain condition. The dice and health bar remain available.</figcaption></figure><figure class="evidence"><a href="course-dragon-dice-2.webp?v=case-study-2" aria-label="Enlarge image. The same level using the rainy scene. Comparing the two captures isolates the visible change made by my weather integration.">
-<img src="course-dragon-dice-2.webp?v=case-study-2" width="1120" height="2400" decoding="async" loading="lazy" alt="The same level using the rainy scene. Comparing the two captures isolates the visible change made by my weather integration."></a><figcaption>The same level using the rainy scene. Comparing the two captures isolates the visible change made by my weather integration.</figcaption></figure></div></section>
-<section class="conclusion"><h2>What I learned</h2><p>I learned to test an API feature all the way to what the player sees. A successful HTTP response is only one step: the app still has to read the right field, interpret it and update the screen on Android’s main thread. I would now test behaviour with a missing condition as well as sunny and rainy responses, since a connection failure tells us nothing about the actual weather.</p></section>
-<nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-studio-network.html">Architecture studio network proposal →</a></nav>
-</main></body></html>
+});</code></pre>
+  <p>The response contains several fields. I read <code>weatherCondition.type</code> and checked the value for <code>RAIN</code>. A match selects the rain artwork. Any other valid type selects the sunset artwork. The callback runs away from Android’s main thread, so <code>runOnUiThread</code> hands the image change back to the screen. The health bar, dice and attack button stay in place.</p>
+  <h3>What the debugging taught me</h3>
+  <p>At first, a sunset on screen told me very little. It was also the image loaded by the layout before the first response arrived. I checked the HTTP status, the returned JSON and the condition I had extracted. That gave me a way to tell a successful non-rain update from a failed request that had simply left the previous image on screen.</p>
+</section>
+
+  <section class="dd-compare" id="battle-scenes" data-dd-compare aria-labelledby="dd-compare-title">
+  <div class="dd-compare-copy">
+    <h2 id="dd-compare-title">One level, two skies</h2>
+    <p>Look at the sky above the dragon and the light on the forest floor. When the weather type contains <code>RAIN</code>, my code selects the rainy forest. Every other valid type selects the sunset forest. The game chooses the dragon separately.</p>
+    <div class="dd-compare-controls" hidden>
+      <p>Choose a scene to compare the original screenshots.</p>
+      <div class="dd-compare-switch" role="group" aria-label="Battle scenery">
+        <button type="button" data-dd-view="sunset" aria-controls="dd-shot-sunset" aria-pressed="true">Sunset</button>
+        <button type="button" data-dd-view="rain" aria-controls="dd-shot-rain" aria-pressed="false">Rain</button>
+      </div>
+    </div>
+  </div>
+  <div class="dd-compare-pictures">
+    <figure class="evidence" id="dd-shot-sunset" data-dd-shot="sunset">
+      <a href="course-dragon-dice-1.webp" aria-label="Enlarge the sunset battle screenshot"><img src="course-dragon-dice-1.webp" width="1120" height="2400" loading="lazy" decoding="async" alt="Level one. Warm light falls behind a slate-coloured dragon and onto the path below the dice."></a>
+      <figcaption><strong>Sunset.</strong> Warm light picks out the distant trees and the path behind the dice.</figcaption>
+    </figure>
+    <figure class="evidence" id="dd-shot-rain" data-dd-shot="rain">
+      <a href="course-dragon-dice-2.webp" aria-label="Enlarge the rainy battle screenshot"><img src="course-dragon-dice-2.webp" width="1120" height="2400" loading="lazy" decoding="async" alt="Level one. Pale diagonal rain crosses a dark sky behind a red dragon. The dice and weapon button occupy the same positions."></a>
+      <figcaption><strong>Rain.</strong> Diagonal streaks cross the dark canopy above the dragon.</figcaption>
+    </figure>
+  </div>
+</section>
+
+  <section class="conclusion"><h2>What I learned</h2><p>I used to think a successful API request was the end of the test. With Dragon Dice, I could get a response and still see the wrong sky. Following one value from the response to the artwork taught me where to look when the screen didn’t match my expectation. My next test would deliberately leave out the condition field and check what the player sees alongside the error in the log.</p></section>
+  <nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-studio-network.html">Architecture studio network proposal →</a></nav>
+</main>
+<aside class="dd-sound" data-dragon-sound-control aria-label="Game soundtrack" hidden>
+  <p class="dd-sound-hint" id="dd-sound-hint"><span data-sound-clue>Hear the game music</span><span class="dd-sound-pointer" aria-hidden="true">↓</span></p>
+  <button class="dd-sound-button" type="button" aria-label="Game music" aria-pressed="false" aria-describedby="dd-sound-hint">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M4 9h4l5-4v14l-5-4H4z"/>
+      <path class="dd-sound-wave" d="M16 9a5 5 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11"/>
+      <path class="dd-sound-cross" d="m16.5 10 4 4m0-4-4 4"/>
+    </svg>
+    <span data-sound-state aria-hidden="true">OFF</span>
+  </button>
+  <audio loop preload="none" src="dragon-soundtrack.mp3"></audio>
+  <span class="dd-sound-status" role="status"></span>
+</aside>
+
+</body></html>
