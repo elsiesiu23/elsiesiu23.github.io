@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A two-floor network for an architecture studio · Communications and Network Engineering — Elsie Siu</title><meta name="description" content="Our client brief put large CAD files, video calls and visitor Wi-Fi on the same office network. We proposed a design for ten people across two floors, with room to grow to twenty."><link rel="stylesheet" href="course-notes.css"></head>
+<body><a class="skip" href="#main">Skip to project</a>
+<header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
+<main class="wrap" id="main">
+<div class="mast"><div><p class="metadata">EEE4455 · Semester 4 · November 2025</p><p class="subject">Communications and Network Engineering</p>
+<h1>A two-floor network for an architecture studio</h1><p class="lead">Our client brief put large CAD files, video calls and visitor Wi-Fi on the same office network. We proposed a design for ten people across two floors, with room to grow to twenty.</p><p class="kind">Group design proposal</p></div><figure class="network"><div class="net-floor"><b>16/F</b><span>Design team and owner’s office</span></div><div class="net-core">Routed link between floors</div><div class="net-floor"><b>15/F</b><span>Staff, shared storage and printers</span></div><div class="net-access"><b>Guest Wi-Fi</b>Internet access only</div><figcaption>Logical layout based on our network proposal.</figcaption></figure></div>
+<section class="notes"><div class="copy"><h2>Design approach</h2><p>Our design grouped devices by floor and by access needs. Staff would share a NAS on the 15th floor, interns would have read-only access, and visitors would use an Internet-only network. OSPF would route between networks, with voice and video traffic given priority during large file transfers.</p>
+<h2>Design outcome</h2><p>The proposal reserves enough address space to double the headcount without renumbering the existing devices. Keeping servers on one floor would also give the studio one place to manage storage and backups.</p></div></section>
+<section class="conclusion"><h2>Proposal conclusion</h2><p>Our design conclusion was that the floor plan alone could not determine access. An owner upstairs, an intern on Wi-Fi and a visiting client all need different permissions. Starting with what each person should reach made the VLAN and access rules easier to justify.</p></section>
+<nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-cold-storage.html">Cold storage warehouse →</a></nav>
+</main></body></html>
