@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.500
+The left view shows the ESP32 car. The right view
+shows the four direction buttons and the central stop hand.
+
+00:00:11.000 --> 00:00:19.000
+Google's speech prompt opens on the phone.
+An unsuccessful attempt shows a retry prompt.
+
+00:00:20.000 --> 00:00:49.000
+The display alternates between the driving controls
+and Google's listening prompt as recognition restarts.
+
+00:00:53.000 --> 00:01:14.800
+The LED Controller shows five colour presets.
+Watch the light on the board as the buttons are tapped.
+
+00:01:15.000 --> 00:01:24.000
+The connected sensor screen shows 29 °C
+and a relative humidity reading of 59%.
+
+00:01:26.000 --> 00:01:36.500
+The humidity reading changes while the board is held;
+the displayed temperature later reaches 30 °C.

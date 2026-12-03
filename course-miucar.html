@@ -1,19 +1,126 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>MiuCar · Computer and Electronic Practices — Elsie Siu</title>
-<meta name="description" content="MiuCar was my first project where lifting my finger from a screen had to stop a physical machine. I built a two-wheel car around an ESP32 and designed an Android app to drive it over Bluetooth. The same connection also carried colour commands to the car and returned temperature and humidity readings to the phone."><link rel="stylesheet" href="course-notes.css?v=case-study-2"></head>
+<meta content="MiuCar was my first project where lifting my finger from a screen had to stop a physical machine. I built a two-wheel car around an ESP32 and designed an Android app to drive it over Bluetooth. The same connection also carried colour commands to the car and returned temperature and humidity readings to the phone." name="description"/><link href="course-notes.css?v=case-study-2" rel="stylesheet"/><link href="miucar-case.css" rel="stylesheet"/></head>
 <body><a class="skip" href="#main">Skip to project</a>
 <header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">EEE3452 · Semester 2 · April 2025</p><p class="subject">Computer and Electronic Practices</p><h1>MiuCar</h1><p class="lead">MiuCar was my first project where lifting my finger from a screen had to stop a physical machine. I built a two-wheel car around an ESP32 and designed an Android app to drive it over Bluetooth. The same connection also carried colour commands to the car and returned temperature and humidity readings to the phone.</p><p class="kind">Individual build</p></div><figure class="evidence"><a href="course-miucar-1.webp?v=case-study-2" aria-label="Enlarge image. The finished MiuCar. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels.">
-<img src="course-miucar-1.webp?v=case-study-2" width="2000" height="1500" decoding="async" alt="The finished MiuCar. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels."></a><figcaption>The finished MiuCar. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels.</figcaption></figure></section>
-<section class="role" aria-labelledby="role"><h2 id="role">My contribution</h2><p>This was an individual build. I planned the wiring, soldered the board, fitted the wheels and connected the motors, RGB LED and DHT11 sensor. I wrote the firmware in the Arduino IDE and designed three screens in MIT App Inventor for driving, lighting and sensor readings. I chose a dark background and neon controls, with direction arrows and a separate stop button that I could find while watching the car.</p></section>
-<section class="notes"><div class="copy"><h2>The car stayed still</h2><p>My first obstacles showed up in three different places. My computer could not see the ESP32’s serial port until I installed the CP210x driver. Later the car stayed still even though I had written the movement functions. I had missed the motor pins’ output configuration in setup(). The temperature sensor then returned NaN, an invalid reading. Spacing the reads with millis() let the sensor supply a fresh sample.</p><h2>From a thumb press to a motor command</h2><p>I gave pressing and releasing a direction button separate jobs. TouchDown sends one character for movement. TouchUp sends the stop command. The ESP32 matches each character to a motor function. For the lights, I sent three colour values and used ledcWrite() to set the PWM duty cycle of each channel. The sensor link runs in the other direction: the app splits the incoming temperature and humidity values into separate labels.</p><section class="code-note"><h3>Inside the code</h3><pre tabindex="0"><code>if (LEDdata == &#x27;f&#x27;) forward();
-if (LEDdata == &#x27;s&#x27;) stop();</code></pre><p>These two lines come from the ESP32 command handler. Holding the forward button sends f. Lifting the finger sends s, the same character as the stop button. Both actions therefore reach the same stop() function on the board, which sets the four motor-control outputs low.</p></section></div><figure class="evidence"><a href="course-miucar-2.webp?v=case-study-2" aria-label="Enlarge image. My driving screen. The stop button sits between the four direction arrows, within thumb reach. The microphone below opens voice control.">
-<img src="course-miucar-2.webp?v=case-study-2" width="658" height="1292" decoding="async" loading="lazy" alt="My driving screen. The stop button sits between the four direction arrows, within thumb reach. The microphone below opens voice control."></a><figcaption>My driving screen. The stop button sits between the four direction arrows, within thumb reach. The microphone below opens voice control.</figcaption></figure></section>
-<section class="results"><div class="result-copy"><h2>Testing the complete car</h2><p>I could drive forward and backward, turn in either direction and stop by releasing the control. Pressing the same colour button twice switched the LED off. I had previously tried the DHT11 in a simulator, so seeing a physical sensor reading arrive on the phone was a milestone for me. Driving also exposed a mechanical fault that no screen test could have caught: one wheel came loose during a run and I had to refasten it.</p></div><div class="result-images"><figure class="evidence"><a href="course-miucar-3.webp?v=case-study-2" aria-label="Enlarge image. My App Inventor movement blocks. Each TouchDown sends a direction character, and every TouchUp sends the same stop character.">
-<img src="course-miucar-3.webp?v=case-study-2" width="1760" height="518" decoding="async" loading="lazy" alt="My App Inventor movement blocks. Each TouchDown sends a direction character, and every TouchUp sends the same stop character."></a><figcaption>My App Inventor movement blocks. Each TouchDown sends a direction character, and every TouchUp sends the same stop character.</figcaption></figure><figure class="evidence"><a href="course-miucar-4.webp?v=case-study-2" aria-label="Enlarge image. The ESP32 colour function splits a dot-separated RGB command, limits each channel to 0–255 and writes the three PWM outputs.">
-<img src="course-miucar-4.webp?v=case-study-2" width="1298" height="854" decoding="async" loading="lazy" alt="The ESP32 colour function splits a dot-separated RGB command, limits each channel to 0–255 and writes the three PWM outputs."></a><figcaption>The ESP32 colour function splits a dot-separated RGB command, limits each channel to 0–255 and writes the three PWM outputs.</figcaption></figure></div></section>
-<section class="conclusion"><h2>What I learned</h2><p>I learned to use the Serial Monitor to narrow down where an action had failed. A missing reading called for a timing check. A motionless wheel called for a look at the pin setup and the assembly. PWM finally made sense to me when I could change the duty cycles and see two LED channels mix into a new colour. For a follow-up build I would try line following or obstacle detection, starting with a single sensor I could test independently.</p></section>
-<nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-wireless-and-fibre.html">Wireless and optical fibre link →</a></nav>
-</main></body></html>
+<section class="mast"><div><p class="metadata">EEE3452 · Semester 2 · April 2025</p><p class="subject">Computer and Electronic Practices</p><h1>MiuCar</h1><p class="lead">MiuCar was my first project where lifting my finger from a screen had to stop a physical machine. I built a two-wheel car around an ESP32 and designed an Android app to drive it over Bluetooth. The same connection also carried colour commands to the car and returned temperature and humidity readings to the phone.</p><p class="kind">Individual build</p></div><figure class="evidence"><a aria-label="Enlarge image. The finished MiuCar. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels." href="course-miucar-1.webp?v=case-study-2">
+<img alt="The finished MiuCar. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels." decoding="async" height="1500" src="course-miucar-1.webp?v=case-study-2" width="2000"/></a><figcaption>The finished MiuCar. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels.</figcaption></figure></section>
+<nav aria-label="On this project page" class="case-links">
+<a href="#test">Watch the test</a><a href="#app-tour">App &amp; icons</a>
+<a href="#voice-control">Voice control</a><a href="#hardware-build">Assembly &amp; soldering</a>
+<a href="#debugging">Debugging</a>
+</nav><section aria-labelledby="role" class="role"><h2 id="role">My contribution</h2><p>I built the two-wheel car, soldered the PCB, wrote the ESP32 firmware in the Arduino IDE and made the three-screen Android app in MIT App Inventor. I drew its control and sensor icons in Canva. The full build took me about 18 hours, including wiring, programming, soldering and testing.</p></section><section aria-labelledby="test-title" class="results" id="test">
+<div class="testing-copy"><h2 id="test-title">Watch the test run</h2>
+<p>I recorded the phone screen alongside the car so you can compare what I pressed with what the hardware did. This 1 minute 37 second edit moves from steering and speech recognition to the RGB LED and live sensor readings.</p></div>
+<figure class="test-film"><video aria-label="MiuCar test run alongside the Android controls" controls="" height="630" id="car-demo" playsinline="" poster="miucar-test-poster.webp" preload="metadata" width="1120">
+<source src="miucar-test.mp4" type="video/mp4"/><track kind="captions" label="English visual guide" src="miucar-visual-guide.vtt" srclang="en"/>
+<a href="miucar-test.mp4">Open the MiuCar test film</a></video>
+<figcaption>The control screen is on the right. When I switch to the DHT11 display, it shows 29 °C and 59% relative humidity. Watch the humidity change as I hold the board.</figcaption></figure>
+<ul aria-label="Jump to a test in the video" class="media-links">
+<li><a data-time="0" href="miucar-test.mp4#t=0"><time>0:00</time> Steering</a></li>
+<li><a data-time="11" href="miucar-test.mp4#t=11"><time>0:11</time> Voice input</a></li>
+<li><a data-time="53" href="miucar-test.mp4#t=53"><time>0:53</time> RGB LED</a></li>
+<li><a data-time="75" href="miucar-test.mp4#t=75"><time>1:15</time> Sensor readings</a></li>
+</ul>
+</section><section aria-labelledby="app-tour-title" class="miu-app-tour" id="app-tour">
+<h2 id="app-tour-title">Designing the MiuCar app</h2>
+<p class="tour-intro">I drew the custom icons in Canva and built the Android interface in MIT App Inventor. I wanted to be able to glance down, find a control and look straight back at the moving car. I put driving on the first screen and gave the lights and the sensor readings their own pages.</p>
+<div class="miu-screen-grid">
+<figure class="miu-screen">
+<a aria-label="Enlarge the Miu Car driving screen" href="miucar-ui-drive.webp"><img alt="Four pink arrows surround a central stop sign, with a cyan microphone beneath the pad." decoding="async" height="1292" loading="lazy" src="miucar-ui-drive.webp" width="658"/></a>
+<figcaption><strong>Miu Car</strong> Hold ↑ to drive forward, ↓ to reverse, ← to turn left or → to turn right. Releasing any arrow sends the same stop command as tapping the hand in the centre. The blue-purple glow against the midnight background gives the app its cyberpunk look. I used arrow shapes as well as colour so each direction reads at a glance.</figcaption>
+</figure>
+<figure class="miu-screen">
+<a aria-label="Enlarge the LED Controller screen" href="miucar-ui-led.webp"><img alt="The LED Controller has five large colour keys labelled R, Y, G, B and P." decoding="async" height="1440" loading="lazy" src="miucar-ui-led.webp" width="740"/></a>
+<figcaption><strong>LED Controller</strong> The red, yellow, green, blue and purple buttons each preview the light they select on the car. Tapping the active colour again switches the LED off. The phone sends a preset number. On the board, PWM varies the brightness of the red, green and blue channels to mix the selected colour.</figcaption>
+</figure>
+<figure class="miu-screen">
+<a aria-label="Enlarge the Temperature and Humidity screen" href="miucar-ui-sensor.webp"><img alt="The disconnected sensor screen shows two 00 placeholders under Temperature and Humidity." decoding="async" height="1440" loading="lazy" src="miucar-ui-sensor.webp" width="735"/></a>
+<figcaption><strong>Temperature &amp; Humidity</strong> The image shows the disconnected state. When data arrives, the app splits each reading at the colon and displays temperature in °C and relative humidity in %.</figcaption>
+</figure>
+</div>
+<p class="tour-intro">The blue Bluetooth strip stays in the same place on all three screens. Its symbol opens the list of paired devices, the text reports whether the connection succeeded, and <strong>Disconnect</strong> ends the session. The two buttons at the bottom of each page lead to the other two screens.</p>
+<h3>The icons I drew in Canva</h3>
+<dl class="miu-icon-key">
+<div><dt><img alt="" height="150" loading="lazy" src="miucar-ui-stop.webp" width="150"/>Stop</dt><dd>I put a raised hand and the word STOP inside an octagon. It has a different silhouette from the four arrows, so the centre of the pad is easy to find while steering.</dd></div>
+<div><dt><img alt="" height="150" loading="lazy" src="miucar-ui-voice.webp" width="150"/>Voice control</dt><dd>The cyan microphone starts speech recognition. Saying “go forward” sends the same command as pressing ↑. The app listens again after processing the phrase.</dd></div>
+<div><dt><img alt="" height="100" loading="lazy" src="miucar-ui-temperature.webp" width="100"/>Temperature</dt><dd>The thermometer and snowflake label the temperature from the DHT11. I kept the number underneath in large type so it could be read separately from the icon.</dd></div>
+<div><dt><img alt="" height="100" loading="lazy" src="miucar-ui-humidity.webp" width="100"/>Relative humidity</dt><dd>The droplet carries a percent sign to identify the second DHT11 reading. Its shape distinguishes it from the thermometer even when the two values share the same text colour.</dd></div>
+</dl>
+</section><section aria-labelledby="voice-heading" class="results" id="voice-control">
+<h2 id="voice-heading">How “turn left” reaches the wheels</h2>
+<p class="voice-lead">Tapping my microphone icon opens Google’s speech recognition on the Android phone through MIT App Inventor’s SpeechRecognizer component. The phone turns speech into text, my blocks translate a recognised direction into one letter, and the ESP32 receives that letter over Bluetooth.</p>
+<ol class="voice-steps">
+<li><strong>Listen on the phone.</strong> With the car connected, tapping the microphone sends <code>v</code> and calls <code>SpeechRecognizer1.GetText</code>. App Inventor uses the device’s speech-recognition service to produce text. <a href="https://ai2.appinventor.mit.edu/reference/components/media.html#SpeechRecognizer">MIT’s component reference</a></li>
+<li><strong>Match the words.</strong> My <code>AfterGettingText</code> blocks look for a phrase inside the returned text. The mappings are “Go forward” → <code>f</code>, “go back” → <code>b</code>, “turn left” → <code>l</code> and “turn right” → <code>r</code>. Both “stop” and “top” send <code>s</code>.</li>
+<li><strong>Move the car.</strong> For “turn left”, the app sends <code>l</code>. The ESP32 reads the character and calls <code>turnLeft()</code>, which stops the left wheel and drives the right wheel forwards. A spoken stop or a tap on the STOP button calls the same <code>stop()</code> function through <code>s</code>. That function sets all four motor-control outputs low.</li>
+<li><strong>Listen again.</strong> Each branch calls <code>GetText</code> again, including the stop branch. If the words do not match, the app listens again without sending a motor command. This matters during a demonstration: releasing a direction button sends <code>s</code> immediately, while pausing between spoken commands leaves the previous motor instruction in effect.</li>
+</ol><figure class="voice-prompt">
+<a aria-label="Enlarge the Google speech prompt" href="miucar-google-prompt.webp"><img alt="Google’s Android speech dialog with the prompt to speak and the language set to Chinese (Traditional, Hong Kong)." height="310" loading="lazy" src="miucar-google-prompt.webp" width="340"/></a>
+<figcaption>The Google speech dialog in my recording. One attempt asks me to try again. The recognizer is set to Traditional Chinese (Hong Kong) while my blocks match English phrases. For a repeat test, I would set the recognition language to match the commands and record which phrases the phone hears correctly.</figcaption>
+</figure>
+<div class="evidence-grid">
+<figure class="evidence"><a aria-label="Enlarge the voice control blocks" href="miucar-voice-blocks.webp"><img alt="App Inventor microphone event and recognised phrase branches for sending movement letters and listening again" decoding="async" height="1178" loading="lazy" src="miucar-voice-blocks.webp" width="816"/></a><figcaption>My App Inventor blocks. Follow “turn left” through <code>SendText</code> to the next listening request.</figcaption></figure>
+<figure class="evidence"><a aria-label="Enlarge the ESP32 command routing code" href="miucar-voice-dispatch.webp"><img alt="ESP32 direction dispatcher mapping f, b, l, r and s to the five motor functions" decoding="async" height="220" loading="lazy" src="miucar-voice-dispatch.webp" width="1256"/></a><figcaption>The corresponding ESP32 code. A letter received from either input follows the same path to the wheels.</figcaption></figure>
+</div>
+</section><section aria-labelledby="hardware-heading" class="results miucar-build" id="hardware-build">
+<div class="result-copy">
+<h2 id="hardware-heading">From loose parts to a rolling chassis</h2>
+<p>I started with a bare printed circuit board, two wheel-and-motor assemblies and a separate ESP32 board. I tried the wiring on a breadboard and checked the pin assignments before placing the components on the PCB. I then soldered the connections, fitted the controller and attached the motor leads. The four motor-control lines were worth labelling: two controlled the left motor and two the right, so I could trace a direction command to one side of the car.</p>
+</div>
+<div class="result-images">
+<figure class="evidence">
+<a href="miucar-build-kit.webp"><img alt="Two wheels with motors, a bare green circuit board, the ESP32 and loose electronic components laid out on a desk." decoding="async" height="674" loading="lazy" src="miucar-build-kit.webp" width="1280"/></a>
+<figcaption>The kit before assembly. The small blue component at the lower right is the DHT11 temperature and humidity sensor.</figcaption>
+</figure>
+<figure class="evidence">
+<a href="miucar-build-placement.webp"><img alt="The component side of the green PCB held up before the ESP32 is fitted." decoding="async" height="960" loading="lazy" src="miucar-build-placement.webp" width="1280"/></a>
+<figcaption>At the placement stage, the two rows for the ESP32 were still visible. I used the board layout to check the connections before soldering.</figcaption>
+</figure>
+<figure class="evidence">
+<a href="miucar-build-component-side.webp"><img alt="The assembled car viewed from above, with the ESP32 mounted on the board and wires running to the two motors." decoding="async" height="1119" loading="lazy" src="miucar-build-component-side.webp" width="1280"/></a>
+<figcaption>After assembly, the left and right motors could be driven separately. To turn, the firmware stopped one wheel and drove the other.</figcaption>
+</figure>
+<figure class="evidence">
+<a href="miucar-build-solder-side.webp"><img alt="The underside of the assembled PCB showing the soldered rows beneath the controller." decoding="async" height="1268" loading="lazy" src="miucar-build-solder-side.webp" width="1280"/></a>
+<figcaption>Turning the board over shows the soldered connections beneath the controller and the RGB LED at the board edge.</figcaption>
+</figure>
+</div>
+<div class="notes">
+<div class="copy"><h3>The wheel that came off</h3>
+<p>One wheel detached while the car was moving. I stopped the test, refitted the wheel and tightened its screw with a screwdriver. Seeing the motor turn had been enough to check a drive command. It took a run on the floor to show whether the wheel would stay attached under load. That gave me a separate mechanical check to include alongside the electronics tests.</p>
+</div>
+<figure class="evidence">
+<a href="miucar-build-wheel.webp"><img alt="The detached wheel on the table with loose hardware beside it." decoding="async" height="1280" loading="lazy" src="miucar-build-wheel.webp" width="1102"/></a>
+<figcaption>The wheel after the failed run. I could see the loose fastening directly once the car had stopped.</figcaption>
+</figure>
+</div>
+</section><section aria-labelledby="debug-title" class="results" id="debugging">
+<div class="result-copy"><h2 id="debug-title">When the car stayed still</h2>
+<ul class="details-list">
+<li><strong>No serial port.</strong> I installed the CP210x driver so my computer could see the ESP32 and I could use the Arduino Serial Monitor to check it.</li>
+<li><strong>No movement.</strong> My direction functions were in place, but I had missed the motor pins’ <code>pinMode(..., OUTPUT)</code> calls in <code>setup()</code>. Setting those four pins as outputs let the driver respond.</li>
+<li><strong>An invalid sensor reading.</strong> The DHT11 returned <code>NaN</code> when I requested readings too quickly. Timing the reads with <code>millis()</code> gave the sensor time to supply a fresh sample.</li>
+</ul></div>
+<div class="result-images"><figure class="evidence"><a aria-label="Enlarge image. My App Inventor movement blocks. Each TouchDown sends a direction character, and every TouchUp sends the same stop character." href="course-miucar-3.webp?v=case-study-2">
+<img alt="My App Inventor movement blocks. Each TouchDown sends a direction character, and every TouchUp sends the same stop character." decoding="async" height="518" loading="lazy" src="course-miucar-3.webp?v=case-study-2" width="1760"/></a><figcaption>My movement blocks give pressing and releasing different jobs. TouchDown sends the direction character. TouchUp sends s, so taking my thumb off any arrow stops both motors.</figcaption></figure><figure class="evidence"><a aria-label="Enlarge image. The ESP32 colour function splits a dot-separated RGB command, limits each channel to 0–255 and writes the three PWM outputs." href="course-miucar-4.webp?v=case-study-2">
+<img alt="The ESP32 colour function splits a dot-separated RGB command, limits each channel to 0–255 and writes the three PWM outputs." decoding="async" height="854" loading="lazy" src="course-miucar-4.webp?v=case-study-2" width="1298"/></a><figcaption>The colour routine takes the RGB values, limits each channel to 0–255 and writes the PWM outputs. Changing the duty cycles lets one LED mix colours such as purple and yellow.</figcaption></figure></div>
+</section>
+
+
+<section class="conclusion"><h2>What I learned</h2><p>I had tried the DHT11 in Wokwi before this build. Seeing a real reading travel from the sensor to my phone made the sampling interval matter in a way a simulator never had. The controls taught me something different. With an arrow, lifting my thumb is an unambiguous stop signal. With speech, the last movement continues while the phone listens again. That is why I want a stop control I can recognise by shape and reach immediately. The loose wheel gave me one more test to keep: drive the finished car under load, even after every command has passed on the bench. For another build I would start with one line-following or obstacle sensor and test it on its own before adding it to the car.</p></section>
+<nav aria-label="More course projects" class="foot"><a href="./#course-projects">← All course projects</a><a href="course-wireless-and-fibre.html">Wireless and optical fibre link →</a></nav>
+</main><script>
+  const film = document.getElementById('car-demo');
+  document.querySelectorAll('.media-links a[data-time]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      film.currentTime = Number(link.dataset.time);
+      film.focus();
+      film.play().catch(() => film.focus());
+    });
+  });
+</script></body></html>
