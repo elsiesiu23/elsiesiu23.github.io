@@ -1,45 +1,60 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>MiuCar · Computer and Electronic Practices — Elsie Siu</title>
-<meta content="MiuCar was my first project where lifting my finger from a screen had to stop a physical machine. I built a two-wheel car around an ESP32 and designed an Android app to drive it over Bluetooth. The same connection also carried colour commands to the car and returned temperature and humidity readings to the phone." name="description"/><link href="course-notes.css?v=case-study-2" rel="stylesheet"/><link href="miucar-case.css" rel="stylesheet"/></head>
+<title>ESP32 Car Project · Computer and Electronic Practices — Elsie Siu</title>
+<meta content="I named my two-wheel robot Miu Car. I soldered the board, programmed the ESP32 and drew the controls for its Android app. Holding an arrow on my phone makes the car move. Lifting my thumb stops it. The same Bluetooth link lets me change the lights, steer by voice and read the temperature and humidity back on screen." name="description"/><link href="course-notes.css?v=case-study-2" rel="stylesheet"/><meta content="#130e21" name="theme-color"/><link href="miucar-case.css?v=pcb-1" rel="stylesheet"/></head>
 <body><a class="skip" href="#main">Skip to project</a>
 <header><nav class="wrap"><a class="brand" href="./"><i>E</i> Elsie Siu</a><a class="back" href="./#course-projects">← Course projects</a></nav></header>
 <main class="wrap" id="main">
-<section class="mast"><div><p class="metadata">EEE3452 · Semester 2 · April 2025</p><p class="subject">Computer and Electronic Practices</p><h1>MiuCar</h1><p class="lead">MiuCar was my first project where lifting my finger from a screen had to stop a physical machine. I built a two-wheel car around an ESP32 and designed an Android app to drive it over Bluetooth. The same connection also carried colour commands to the car and returned temperature and humidity readings to the phone.</p><p class="kind">Individual build</p></div><figure class="evidence"><a aria-label="Enlarge image. The finished MiuCar. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels." href="course-miucar-1.webp?v=case-study-2">
-<img alt="The finished MiuCar. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels." decoding="async" height="1500" src="course-miucar-1.webp?v=case-study-2" width="2000"/></a><figcaption>The finished MiuCar. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels.</figcaption></figure></section>
+<section class="mast"><div><p class="metadata">EEE3452 · Semester 2 · April 2025</p><p class="subject">Computer and Electronic Practices</p><h1><span class="chip-model">ESP32</span> Car Project</h1><p class="lead">I named my two-wheel robot Miu Car. I soldered the board, programmed the ESP32 and drew the controls for its Android app. Holding an arrow on my phone makes the car move. Lifting my thumb stops it. The same Bluetooth link lets me change the lights, steer by voice and read the temperature and humidity back on screen.</p><p class="kind">Individual build</p></div><figure class="evidence"><a aria-label="Enlarge image. The finished Miu Car. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels." href="course-miucar-1.webp?v=case-study-2">
+<img alt="The finished Miu Car. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels." decoding="async" height="1500" src="course-miucar-1.webp?v=case-study-2" width="2000"/></a><figcaption>The finished Miu Car. I mounted the electronics on the chassis, wired the motors and fitted the two drive wheels.</figcaption></figure></section>
 <nav aria-label="On this project page" class="case-links">
 <a href="#test">Watch the test</a><a href="#app-tour">App &amp; icons</a>
 <a href="#voice-control">Voice control</a><a href="#hardware-build">Assembly &amp; soldering</a>
 <a href="#debugging">Debugging</a>
 </nav><section aria-labelledby="role" class="role"><h2 id="role">My contribution</h2><p>I built the two-wheel car, soldered the PCB, wrote the ESP32 firmware in the Arduino IDE and made the three-screen Android app in MIT App Inventor. I drew its control and sensor icons in Canva. The full build took me about 18 hours, including wiring, programming, soldering and testing.</p></section><section aria-labelledby="test-title" class="results" id="test">
 <div class="testing-copy"><h2 id="test-title">Watch the test run</h2>
-<p>I recorded the phone screen alongside the car so you can compare what I pressed with what the hardware did. This 1 minute 37 second edit moves from steering and speech recognition to the RGB LED and live sensor readings.</p></div>
-<figure class="test-film"><video aria-label="MiuCar test run alongside the Android controls" controls="" height="630" id="car-demo" playsinline="" poster="miucar-test-poster.webp" preload="metadata" width="1120">
-<source src="miucar-test.mp4" type="video/mp4"/><track kind="captions" label="English visual guide" src="miucar-visual-guide.vtt" srclang="en"/>
-<a href="miucar-test.mp4">Open the MiuCar test film</a></video>
-<figcaption>The control screen is on the right. When I switch to the DHT11 display, it shows 29 °C and 59% relative humidity. Watch the humidity change as I hold the board.</figcaption></figure>
+<p>I filmed Miu Car alongside my phone screen so you can see each input and the car’s response together. Pick a chapter in the 1:37 test run.</p>
 <ul aria-label="Jump to a test in the video" class="media-links">
 <li><a data-time="0" href="miucar-test.mp4#t=0"><time>0:00</time> Steering</a></li>
 <li><a data-time="11" href="miucar-test.mp4#t=11"><time>0:11</time> Voice input</a></li>
 <li><a data-time="53" href="miucar-test.mp4#t=53"><time>0:53</time> RGB LED</a></li>
 <li><a data-time="75" href="miucar-test.mp4#t=75"><time>1:15</time> Sensor readings</a></li>
 </ul>
+</div>
+<figure class="test-film"><video aria-label="Miu Car test run alongside the Android controls" controls="" height="630" id="car-demo" playsinline="" poster="miucar-test-poster.webp" preload="metadata" width="1120">
+<source src="miucar-test.mp4" type="video/mp4"/><track kind="captions" label="English visual guide" src="miucar-visual-guide.vtt" srclang="en"/>
+<a href="miucar-test.mp4">Open the Miu Car test film</a></video>
+<figcaption>The phone is on the right. In the sensor test it reads 29 °C and 59% relative humidity, then the humidity changes as I hold the board.</figcaption></figure>
 </section><section aria-labelledby="app-tour-title" class="miu-app-tour" id="app-tour">
-<h2 id="app-tour-title">Designing the MiuCar app</h2>
+<h2 id="app-tour-title">Designing the Miu Car app</h2>
 <p class="tour-intro">I drew the custom icons in Canva and built the Android interface in MIT App Inventor. I wanted to be able to glance down, find a control and look straight back at the moving car. I put driving on the first screen and gave the lights and the sensor readings their own pages.</p>
+<div class="miu-carousel" data-miu-carousel="">
+<div class="miu-carousel-controls" hidden="">
+<div aria-label="Choose an app screen" class="miu-screen-select" role="group">
+<button aria-controls="miu-drive" data-miu-screen="0" type="button">Driving</button>
+<button aria-controls="miu-led" data-miu-screen="1" type="button">Lights</button>
+<button aria-controls="miu-sensor" data-miu-screen="2" type="button">Sensors</button>
+</div>
+<div class="miu-screen-arrows">
+<button aria-label="Previous app screen" data-miu-step="-1" type="button"><span aria-hidden="true">←</span></button>
+<button aria-label="Next app screen" data-miu-step="1" type="button"><span aria-hidden="true">→</span></button>
+</div>
+</div>
 <div class="miu-screen-grid">
-<figure class="miu-screen">
+<figure class="miu-screen" id="miu-drive">
 <a aria-label="Enlarge the Miu Car driving screen" href="miucar-ui-drive.webp"><img alt="Four pink arrows surround a central stop sign, with a cyan microphone beneath the pad." decoding="async" height="1292" loading="lazy" src="miucar-ui-drive.webp" width="658"/></a>
 <figcaption><strong>Miu Car</strong> Hold ↑ to drive forward, ↓ to reverse, ← to turn left or → to turn right. Releasing any arrow sends the same stop command as tapping the hand in the centre. The blue-purple glow against the midnight background gives the app its cyberpunk look. I used arrow shapes as well as colour so each direction reads at a glance.</figcaption>
 </figure>
-<figure class="miu-screen">
+<figure class="miu-screen" id="miu-led">
 <a aria-label="Enlarge the LED Controller screen" href="miucar-ui-led.webp"><img alt="The LED Controller has five large colour keys labelled R, Y, G, B and P." decoding="async" height="1440" loading="lazy" src="miucar-ui-led.webp" width="740"/></a>
 <figcaption><strong>LED Controller</strong> The red, yellow, green, blue and purple buttons each preview the light they select on the car. Tapping the active colour again switches the LED off. The phone sends a preset number. On the board, PWM varies the brightness of the red, green and blue channels to mix the selected colour.</figcaption>
 </figure>
-<figure class="miu-screen">
+<figure class="miu-screen" id="miu-sensor">
 <a aria-label="Enlarge the Temperature and Humidity screen" href="miucar-ui-sensor.webp"><img alt="The disconnected sensor screen shows two 00 placeholders under Temperature and Humidity." decoding="async" height="1440" loading="lazy" src="miucar-ui-sensor.webp" width="735"/></a>
 <figcaption><strong>Temperature &amp; Humidity</strong> The image shows the disconnected state. When data arrives, the app splits each reading at the colon and displays temperature in °C and relative humidity in %.</figcaption>
 </figure>
+</div>
+<p aria-atomic="true" aria-live="polite" class="miu-screen-status"></p>
 </div>
 <p class="tour-intro">The blue Bluetooth strip stays in the same place on all three screens. Its symbol opens the list of paired devices, the text reports whether the connection succeeded, and <strong>Disconnect</strong> ends the session. The two buttons at the bottom of each page lead to the other two screens.</p>
 <h3>The icons I drew in Canva</h3>
@@ -123,4 +138,64 @@
       film.play().catch(() => film.focus());
     });
   });
+</script><script>(() => {
+  function prepareCarousel(carousel) {
+    if (carousel.hasAttribute('data-ready')) return;
+    const stage = carousel.querySelector('.miu-screen-grid');
+    const controls = carousel.querySelector('.miu-carousel-controls');
+    const panels = Array.from(carousel.querySelectorAll('.miu-screen'));
+    const selectors = Array.from(carousel.querySelectorAll('[data-miu-screen]'));
+    const steps = carousel.querySelectorAll('[data-miu-step]');
+    const status = carousel.querySelector('.miu-screen-status');
+    if (!stage || !controls || !status || !panels.length || panels.length !== selectors.length) return;
+
+    let current = 0;
+    function select(index, announce = true) {
+      current = (index + panels.length) % panels.length;
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== current;
+        selectors[i].setAttribute('aria-pressed', String(i === current));
+      });
+      if (announce) status.textContent = 'Screen ' + (current + 1) + ' of ' + panels.length + '. ' + panels[current].querySelector('strong').textContent;
+    }
+    selectors.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    steps.forEach(button => button.addEventListener('click', () => select(current + Number(button.dataset.miuStep))));
+    carousel.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const destinations = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: panels.length - 1 };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      select(destinations[event.key]);
+      if (event.target.closest('[data-miu-screen]')) selectors[current].focus();
+      else if (stage.contains(event.target)) panels[current].querySelector('a').focus();
+    });
+
+    let start;
+    let suppressClickUntil = 0;
+    stage.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+      suppressClickUntil = 0;
+    }, { passive: true });
+    stage.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      if (!start || event.touches.length) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      suppressClickUntil = performance.now() + 450;
+      select(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    stage.addEventListener('click', event => {
+      if (event.detail && performance.now() < suppressClickUntil) event.preventDefault();
+    }, true);
+    select(0, false);
+    controls.hidden = false;
+    carousel.setAttribute('data-ready', '');
+  }
+  function init() { document.querySelectorAll('[data-miu-carousel]').forEach(prepareCarousel); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
 </script></body></html>
