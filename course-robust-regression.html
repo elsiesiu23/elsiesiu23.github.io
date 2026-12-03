@@ -2,8 +2,8 @@
 <html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data analytics: insight extraction from projectile motion · Artificial Intelligence and Big Data — Elsie Siu</title>
 <meta name="description" content="Our group worked with 1,200 measured points. Most of the visible structure looked like an arc, but a tight cluster sat well below its middle. We compared two ways to fit a curve and asked how we would know which one described the data better."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
-<link rel="stylesheet" href="portfolio-header.css">
-<script src="portfolio-header.js" defer></script>
+<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
+<script src="portfolio-header.js?v=projects-menu" defer></script>
 <!-- /portfolio chrome -->
 </head>
 <body>
@@ -15,11 +15,15 @@
       <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
     </a>
     <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
-      <a href="./#school-projects">School projects</a>
-      <a href="./#competitions">Competitions</a>
-      <a href="./#about">About</a>
-      <a href="./#writing">Writing</a>
-      <a href="./#contact">Contact</a>
+      <details class="ep-projects">
+        <summary>Projects</summary>
+        <div class="ep-project-links">
+          <a href="./#course-projects">Course projects</a>
+          <a href="./#competitions">Competitions &amp; activities</a>
+        </div>
+      </details>
+      <a href="./#about">About me</a>
+      <a href="./#blog">Blog</a>
     </nav>
     <div class="ep-actions">
       <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
@@ -42,4 +46,14 @@ mae = np.mean(np.abs(prediction - y))</code></pre><p>From our baseline Python sc
 <img src="course-robust-regression-2.webp?v=case-study-2" width="791" height="573" decoding="async" loading="lazy" alt="The RANSAC fit follows the main arc. We kept all the original observations visible so the excluded cluster could still be examined."></a><figcaption>The RANSAC fit follows the main arc. We kept all the original observations visible so the excluded cluster could still be examined.</figcaption></figure></div></section>
 <section class="conclusion"><h2>What I learned</h2><p>I would now take a scatter plot and a residual plot into a model review alongside the score. They answer different questions. The first shows what the curve follows. The second shows where the model repeatedly misses. An “outlier” is a decision made by a model, so I would investigate a cluster of rejected measurements before treating it as bad data.</p></section>
 <nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-smart-carpark.html">Smart carpark and gate →</a></nav>
-</main></body></html>
+</main>
+<footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
+  <div class="ep-footer-inner">
+    <h2 id="ep-contact-heading">Contact me</h2>
+    <address class="ep-footer-links">
+      <a href="mailto:siumiu0223@gmail.com">siumiu0223@gmail.com</a>
+      <a href="https://www.linkedin.com/in/elsiesiu/">LinkedIn<span aria-hidden="true"> ↗</span></a>
+    </address>
+    <small class="ep-footer-credit">© 2026 Elsie Siu</small>
+  </div>
+</footer></body></html>

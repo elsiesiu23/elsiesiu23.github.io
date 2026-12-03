@@ -9,13 +9,15 @@
   function applyTheme(value) {
     const dark = value === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
-    const button = document.querySelector('[data-ep-header] .ep-theme');
+    const header = document.querySelector('[data-ep-header]');
+    const button = header?.querySelector('.ep-theme');
     if (button) {
       const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
       button.setAttribute('aria-label', label);
       button.title = label;
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#20211f' : '#f6f0e5');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && header) meta.content = window.getComputedStyle(header).getPropertyValue('--ep-cream').trim();
   }
   applyTheme(readTheme());
 
@@ -25,9 +27,12 @@
     const menu = header.querySelector('.ep-menu');
     const theme = header.querySelector('.ep-theme');
     const nav = header.querySelector('.ep-nav');
+    const projects = nav.querySelector('.ep-projects');
+    const summary = projects.querySelector('summary');
     const compact = window.matchMedia('(max-width: 55rem)');
 
     function closeMenu() {
+      projects.open = false;
       header.removeAttribute('data-open');
       menu.setAttribute('aria-expanded', 'false');
       menu.setAttribute('aria-label', 'Open menu');
@@ -37,11 +42,19 @@
       header.setAttribute('data-open', '');
       menu.setAttribute('aria-expanded', 'true');
       menu.setAttribute('aria-label', 'Close menu');
-      nav.querySelector('a')?.focus({ preventScroll: true });
+      projects.open = true;
+      summary.focus({ preventScroll: true });
     });
-    nav.addEventListener('click', event => {
+    summary.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      projects.open = true;
+      const links = projects.querySelectorAll('a');
+      links[event.key === 'ArrowDown' ? 0 : links.length - 1].focus({ preventScroll: true });
+    });
+    header.addEventListener('click', event => {
       const link = event.target.closest('a');
-      if (!link || !header.hasAttribute('data-open')) return;
+      if (!link) return;
       closeMenu();
       const destination = new URL(link.href);
       if (destination.pathname === location.pathname && destination.hash) {
@@ -53,23 +66,37 @@
       }
     });
     document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || !header.hasAttribute('data-open')) return;
-      closeMenu();
-      menu.focus({ preventScroll: true });
+      if (event.key !== 'Escape') return;
+      const menuOpen = header.hasAttribute('data-open');
+      const focusInLinks = projects.contains(document.activeElement) && document.activeElement !== summary;
+      if (projects.open && (!menuOpen || focusInLinks)) {
+        event.preventDefault();
+        projects.open = false;
+        summary.focus({ preventScroll: true });
+      } else if (menuOpen) {
+        event.preventDefault();
+        closeMenu();
+        menu.focus({ preventScroll: true });
+      }
     });
     document.addEventListener('pointerdown', event => {
-      if (header.hasAttribute('data-open') && !header.contains(event.target)) closeMenu();
+      if (!header.contains(event.target)) closeMenu();
+      else if (!projects.contains(event.target)) projects.open = false;
     });
     header.addEventListener('focusout', event => {
-      if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
+      if (!event.relatedTarget) return;
+      if (!header.contains(event.relatedTarget)) closeMenu();
+      else if (!projects.contains(event.relatedTarget)) projects.open = false;
     });
     function syncMenu() {
-      if (compact.matches && nav.contains(document.activeElement)) {
-        menu.focus({ preventScroll: true });
-      } else if (!compact.matches && document.activeElement === menu) {
-        nav.querySelector('a')?.focus({ preventScroll: true });
-      }
+      const focused = document.activeElement;
+      header.toggleAttribute('data-compact', compact.matches);
       closeMenu();
+      if (compact.matches && nav.contains(focused)) {
+        menu.focus({ preventScroll: true });
+      } else if (!compact.matches && (focused === menu || projects.contains(focused))) {
+        summary.focus({ preventScroll: true });
+      }
     }
     if (compact.addEventListener) compact.addEventListener('change', syncMenu);
     else compact.addListener(syncMenu);
@@ -92,6 +119,7 @@
     menu.hidden = false;
     header.setAttribute('data-enhanced', '');
     root.setAttribute('data-ep-nav', '');
+    syncMenu();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialise, { once: true });

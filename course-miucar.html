@@ -2,8 +2,8 @@
 <html lang="en" data-portfolio-page="miucar"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>ESP32 Car Project · Computer and Electronic Practices — Elsie Siu</title>
 <meta content="I named my two-wheel robot Miu Car. I soldered the board, programmed the ESP32 and drew the controls for its Android app. Holding an arrow on my phone makes the car move. Lifting my thumb stops it. The same Bluetooth link lets me change the lights, steer by voice and read the temperature and humidity back on screen." name="description"/><link href="course-notes.css?v=case-study-2" rel="stylesheet"/><meta content="#130e21" name="theme-color"/><link href="miucar-case.css?v=pcb-1" rel="stylesheet"/><!-- portfolio chrome -->
-<link rel="stylesheet" href="portfolio-header.css">
-<script src="portfolio-header.js" defer></script>
+<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
+<script src="portfolio-header.js?v=projects-menu" defer></script>
 <!-- /portfolio chrome -->
 </head>
 <body>
@@ -15,11 +15,15 @@
       <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
     </a>
     <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
-      <a href="./#school-projects">School projects</a>
-      <a href="./#competitions">Competitions</a>
-      <a href="./#about">About</a>
-      <a href="./#writing">Writing</a>
-      <a href="./#contact">Contact</a>
+      <details class="ep-projects">
+        <summary>Projects</summary>
+        <div class="ep-project-links">
+          <a href="./#course-projects">Course projects</a>
+          <a href="./#competitions">Competitions &amp; activities</a>
+        </div>
+      </details>
+      <a href="./#about">About me</a>
+      <a href="./#blog">Blog</a>
     </nav>
     <div class="ep-actions">
       <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
@@ -152,7 +156,17 @@
 
 <section class="conclusion"><h2>What I learned</h2><p>I had tried the DHT11 in Wokwi before this build. Seeing a real reading travel from the sensor to my phone made the sampling interval matter in a way a simulator never had. The controls taught me something different. With an arrow, lifting my thumb is an unambiguous stop signal. With speech, the last movement continues while the phone listens again. That is why I want a stop control I can recognise by shape and reach immediately. The loose wheel gave me one more test to keep: drive the finished car under load, even after every command has passed on the bench. For another build I would start with one line-following or obstacle sensor and test it on its own before adding it to the car.</p></section>
 <nav aria-label="More course projects" class="foot"><a href="./#course-projects">← All course projects</a><a href="course-wireless-and-fibre.html">Wireless and optical fibre link →</a></nav>
-</main><script>
+</main>
+<footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
+  <div class="ep-footer-inner">
+    <h2 id="ep-contact-heading">Contact me</h2>
+    <address class="ep-footer-links">
+      <a href="mailto:siumiu0223@gmail.com">siumiu0223@gmail.com</a>
+      <a href="https://www.linkedin.com/in/elsiesiu/">LinkedIn<span aria-hidden="true"> ↗</span></a>
+    </address>
+    <small class="ep-footer-credit">© 2026 Elsie Siu</small>
+  </div>
+</footer><script>
   const film = document.getElementById('car-demo');
   document.querySelectorAll('.media-links a[data-time]').forEach(link => {
     link.addEventListener('click', event => {

@@ -1,12 +1,12 @@
 :root {
-  --ep-header-height: 77px;
+  --ep-header-height: 54px;
   scroll-padding-top: var(--ep-header-height);
 }
 body [id], body #school-projects, body #course-projects { scroll-margin-top: .75rem; }
 
 header.ep-header {
   --ep-cream: #f6f0e5;
-  --ep-glass: rgba(246, 240, 229, .82);
+  --ep-glass: rgba(246, 240, 229, .78);
   --ep-ink: #272824;
   --ep-edge: #d8c9b8;
   --ep-surface: #fffaf1;
@@ -30,7 +30,7 @@ header.ep-header {
 }
 :root[data-theme="dark"] .ep-header {
   --ep-cream: #20211f;
-  --ep-glass: rgba(32, 33, 31, .86);
+  --ep-glass: rgba(32, 33, 31, .82);
   --ep-ink: #f7eee0;
   --ep-edge: #625e54;
   --ep-surface: #2b2d29;
@@ -47,7 +47,7 @@ header.ep-header {
 .ep-header *, .ep-header *::before, .ep-header *::after { box-sizing: border-box; }
 .ep-header-inner {
   width: min(1180px, calc(100% - 64px));
-  min-height: 76px;
+  min-height: 53px;
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -61,10 +61,11 @@ header.ep-header {
   display: inline-flex;
   align-items: center;
   justify-self: start;
-  gap: 10px;
-  padding-block: 5px;
+  gap: 9px;
+  min-height: 44px;
+  padding-block: 4px;
   white-space: nowrap;
-  font-size: 1.22rem;
+  font-size: 1.12rem;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -.04em;
@@ -72,13 +73,13 @@ header.ep-header {
 .ep-header .ep-brand-mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   color: #272824;
   background: var(--ep-coral);
   border: 1.5px solid var(--ep-ink);
   border-radius: 7px;
-  box-shadow: 3px 3px 0 var(--ep-ink);
+  box-shadow: 2px 2px 0 var(--ep-ink);
   font: italic 800 1.05rem/1 Georgia, serif;
   transform: rotate(-8deg);
 }
@@ -98,37 +99,84 @@ header.ep-header {
   background: transparent;
   border: 0;
 }
-.ep-header .ep-nav a {
+.ep-header .ep-nav a, .ep-header .ep-projects summary {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
   padding: 0;
   white-space: nowrap;
   font: 700 .91rem/1.35 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: normal;
 }
-.ep-header .ep-nav a:hover, .ep-header .ep-nav a:focus-visible {
+.ep-header .ep-nav :is(a, summary):hover, .ep-header .ep-nav :is(a, summary):focus-visible {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+.ep-header .ep-projects { position: relative; margin: 0; padding: 0; }
+.ep-header .ep-projects summary {
+  gap: .5rem;
+  cursor: pointer;
+  list-style: none;
+}
+.ep-header .ep-projects summary::-webkit-details-marker { display: none; }
+.ep-header .ep-projects summary::after {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+.ep-header .ep-projects[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.ep-header .ep-project-links {
+  position: absolute;
+  inset: 100% auto auto 0;
+  min-width: 13.5rem;
+  padding: .3rem;
+  border: 1px solid var(--ep-edge);
+  border-radius: .65rem;
+  background: var(--ep-surface);
+  box-shadow: 0 6px 20px #211c171e;
+}
+.ep-header .ep-project-links a {
+  display: flex;
+  justify-content: flex-start;
+  padding-inline: .7rem;
+  border-radius: .3rem;
+}
+.ep-header .ep-project-links a:hover,
+.ep-header .ep-project-links a:focus-visible { background: var(--ep-cream); }
 .ep-header .ep-actions { grid-area: actions; display: flex; justify-self: end; align-items: center; gap: 10px; }
 .ep-header .ep-icon {
   appearance: none;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  position: relative;
+  isolation: isolate;
+  width: 44px;
+  height: 44px;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--ep-edge);
+  border: 0;
   border-radius: 50%;
-  background: var(--ep-surface);
+  background: transparent;
   color: var(--ep-ink);
   box-shadow: none;
   font: 400 1.05rem/1 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   cursor: pointer;
 }
-.ep-header .ep-icon:hover { border-color: var(--ep-ink); }
+.ep-header .ep-icon::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border: 1px solid var(--ep-edge);
+  border-radius: 50%;
+  background: var(--ep-surface);
+}
+.ep-header .ep-icon:hover::before { border-color: var(--ep-ink); }
 .ep-header .ep-icon[hidden], .ep-header .ep-menu { display: none; }
 .ep-header :focus-visible { outline: 3px solid var(--ep-focus); outline-offset: 3px; }
 .ep-header .ep-skip {
@@ -147,22 +195,22 @@ header.ep-header {
 .ep-header .ep-skip:focus { transform: none; }
 
 @media (max-width: 55rem) {
-  :root { --ep-header-height: 109px; }
-  :root[data-ep-nav] { --ep-header-height: 65px; }
+  :root { --ep-header-height: 94px; }
+  :root[data-ep-nav] { --ep-header-height: 50px; }
   .ep-header-inner {
     width: calc(100% - 32px);
-    min-height: 64px;
+    min-height: 49px;
     grid-template-columns: 1fr auto;
     grid-template-areas: "brand actions" "links links";
-    grid-template-rows: 64px auto;
+    grid-template-rows: 49px auto;
     gap: 0;
   }
   .ep-header .ep-nav {
-    overflow-x: auto;
+    overflow: visible;
     justify-content: flex-start;
     gap: 18px;
   }
-  .ep-header[data-enhanced] .ep-nav { display: none; }
+  .ep-header[data-compact] .ep-nav { display: none; }
   .ep-header[data-enhanced][data-open] .ep-nav {
     position: absolute;
     top: 100%;
@@ -180,7 +228,19 @@ header.ep-header {
     background: var(--ep-cream);
     box-shadow: 0 8px 14px rgba(39, 40, 36, .09);
   }
-  .ep-header[data-enhanced] .ep-menu { display: grid; }
+  .ep-header[data-open] .ep-projects summary,
+  .ep-header[data-open] .ep-nav > a { justify-content: flex-start; width: 100%; }
+  .ep-header[data-open] .ep-project-links {
+    position: static;
+    min-width: 0;
+    margin: 0 0 .25rem;
+    padding: 0 0 0 .5rem;
+    border: 0;
+    border-left: 2px solid var(--ep-edge);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
   .ep-header .ep-icon { width: 44px; height: 44px; }
   .ep-menu-lines, .ep-menu-lines::before, .ep-menu-lines::after {
     display: block;
@@ -196,6 +256,38 @@ header.ep-header {
   .ep-header[data-open] .ep-menu-lines { background: transparent; }
   .ep-header[data-open] .ep-menu-lines::before { top: 0; transform: rotate(45deg); }
   .ep-header[data-open] .ep-menu-lines::after { top: 0; transform: rotate(-45deg); }
+}
+
+
+.ep-header[data-compact] .ep-menu:not([hidden]) { display: grid; }
+html[data-portfolio-page="miucar"] .ep-header {
+  --ep-cream: #f2eaf1;
+  --ep-glass: rgba(242, 234, 241, .8);
+  --ep-ink: #302331;
+  --ep-surface: #fff8fc;
+  --ep-edge: #cbbbc8;
+}
+html[data-portfolio-page="miucar"][data-theme="dark"] .ep-header {
+  --ep-cream: #201525;
+  --ep-glass: rgba(32, 21, 37, .84);
+  --ep-ink: #f9edf6;
+  --ep-surface: #2d2132;
+  --ep-edge: #67516a;
+}
+html body.dragon-dice header.ep-header,
+html[data-theme="dark"] body.dragon-dice header.ep-header {
+  border-bottom: 1px solid var(--ep-edge);
+  box-shadow: 0 1px 3px #13231724;
+}
+html[data-theme="dark"] body.dragon-dice header.ep-header {
+  color-scheme: dark;
+  --ep-cream: #25352a;
+  --ep-glass: rgba(37, 53, 42, .84);
+  --ep-ink: #fff2ce;
+  --ep-edge: #69806b;
+  --ep-surface: #2e4033;
+  --ep-coral: #f6a47c;
+  --ep-focus: #ffc889;
 }
 
 /* The shared switch uses the same preference as the home page. */
@@ -232,4 +324,108 @@ html[data-portfolio-page="miucar"][data-theme="dark"] {
 }
 html[data-portfolio-page="miucar"][data-theme="dark"] body {
   background: radial-gradient(ellipse at 68% 0, #21112b, transparent 40rem), var(--paper);
+}
+
+footer.ep-footer {
+  --ep-foot-bg: #f6f0e5;
+  --ep-foot-ink: #282924;
+  --ep-foot-soft: #54564d;
+  --ep-foot-rule: #d9cbb8;
+  --ep-foot-accent: #a4492c;
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--ep-foot-rule);
+  color: var(--ep-foot-ink);
+  background: var(--ep-foot-bg);
+  font: 400 1rem/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-theme="dark"] footer.ep-footer {
+  --ep-foot-bg: #242522;
+  --ep-foot-ink: #faf2e4;
+  --ep-foot-soft: #d2cabc;
+  --ep-foot-rule: #5b584e;
+  --ep-foot-accent: #f8a385;
+}
+html[data-portfolio-page="dragon-dice"] footer.ep-footer {
+  --ep-foot-bg: #1b2d24;
+  --ep-foot-ink: #fff2c9;
+  --ep-foot-soft: #d9d6bd;
+  --ep-foot-rule: #6e775b;
+  --ep-foot-accent: #f5c977;
+}
+html[data-portfolio-page="miucar"] footer.ep-footer {
+  --ep-foot-bg: #1b1423;
+  --ep-foot-ink: #fff0f8;
+  --ep-foot-soft: #d5c5d5;
+  --ep-foot-rule: #59435b;
+  --ep-foot-accent: #ffaaaf;
+}
+.ep-footer .ep-footer-inner {
+  box-sizing: border-box;
+  width: min(1180px, calc(100% - 4rem));
+  margin-inline: auto;
+  padding-block: clamp(1.45rem, 4vw, 2.6rem);
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr) max-content;
+  align-items: center;
+  gap: .3rem clamp(1.4rem,4vw,3.5rem);
+}
+.ep-footer h2 {
+  margin: 0;
+  color: var(--ep-foot-ink);
+  font: 750 clamp(1.6rem,3.2vw,2.15rem)/1.15 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -.055em;
+}
+.ep-footer .ep-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.35rem;
+  min-width: 0;
+  margin: 0;
+  font-style: normal;
+}
+.ep-footer .ep-footer-links a {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .65rem 0;
+  color: var(--ep-foot-ink);
+  font-size: .98rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--ep-foot-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .25em;
+}
+.ep-footer .ep-footer-links a:hover { color: var(--ep-foot-accent); }
+.ep-footer .ep-footer-links a:focus-visible {
+  outline: 3px solid var(--ep-foot-accent);
+  outline-offset: 3px;
+}
+.ep-footer .ep-footer-credit {
+  color: var(--ep-foot-soft);
+  font: 500 .85rem/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (max-width: 48rem) {
+  .ep-footer .ep-footer-inner {
+    width: min(100% - 2rem, 40rem);
+    grid-template-columns: minmax(0,1fr);
+    gap: .4rem;
+  }
+  .ep-footer .ep-footer-links { gap: 0 1.15rem; }
+}
+@media (min-width: 62.01rem) {
+  html[data-dragon-audio] .ep-footer .ep-footer-inner {
+    width: min(70rem, calc(100% - 13rem));
+  }
+}
+@media (forced-colors: active) {
+  .ep-footer .ep-footer-links a { text-decoration-color: LinkText; }
+  .ep-footer .ep-footer-links a:focus-visible { outline-color: Highlight; }
 }

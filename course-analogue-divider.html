@@ -2,8 +2,8 @@
 <html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>An op-amp circuit for Vz = Vx / Vy · Analogue and Digital Electronics — Elsie Siu</title>
 <meta name="description" content="Our two-person project asked whether a circuit could divide two input voltages using op-amps. We took advantage of an identity I could check on paper: subtracting the logarithms of two positive numbers gives the logarithm of their ratio. The design challenge was to carry that calculation through a chain of real-component models in LTspice and obtain the right output voltage over a range of inputs."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
-<link rel="stylesheet" href="portfolio-header.css">
-<script src="portfolio-header.js" defer></script>
+<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
+<script src="portfolio-header.js?v=projects-menu" defer></script>
 <!-- /portfolio chrome -->
 </head>
 <body>
@@ -15,11 +15,15 @@
       <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
     </a>
     <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
-      <a href="./#school-projects">School projects</a>
-      <a href="./#competitions">Competitions</a>
-      <a href="./#about">About</a>
-      <a href="./#writing">Writing</a>
-      <a href="./#contact">Contact</a>
+      <details class="ep-projects">
+        <summary>Projects</summary>
+        <div class="ep-project-links">
+          <a href="./#course-projects">Course projects</a>
+          <a href="./#competitions">Competitions &amp; activities</a>
+        </div>
+      </details>
+      <a href="./#about">About me</a>
+      <a href="./#blog">Blog</a>
     </nav>
     <div class="ep-actions">
       <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
@@ -40,4 +44,14 @@
 <img src="course-analogue-divider-4.webp?v=case-study-2" width="2000" height="1033" decoding="async" loading="lazy" alt="A time-domain view of one operating point. With the inputs held at 15 V and 2 V, the output stays near 7.5 V across the displayed 10 milliseconds."></a><figcaption>A time-domain view of one operating point. With the inputs held at 15 V and 2 V, the output stays near 7.5 V across the displayed 10 milliseconds.</figcaption></figure></div></section>
 <section class="conclusion"><h2>What I learned</h2><p>The most useful check was to look at both the shape of the curve and the error at individual points. The final sweep looked straight, yet the 0.12 V difference at the lowest input was 24% of the intended reading. If I used a ratio like this to trigger a sensor alarm, I would check the error near its switching threshold. A close match at the largest input would tell me little about that decision.</p></section>
 <nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-miucar.html">MiuCar Bluetooth robot car →</a></nav>
-</main></body></html>
+</main>
+<footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
+  <div class="ep-footer-inner">
+    <h2 id="ep-contact-heading">Contact me</h2>
+    <address class="ep-footer-links">
+      <a href="mailto:siumiu0223@gmail.com">siumiu0223@gmail.com</a>
+      <a href="https://www.linkedin.com/in/elsiesiu/">LinkedIn<span aria-hidden="true"> ↗</span></a>
+    </address>
+    <small class="ep-footer-credit">© 2026 Elsie Siu</small>
+  </div>
+</footer></body></html>

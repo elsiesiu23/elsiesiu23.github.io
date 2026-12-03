@@ -2,8 +2,8 @@
 <html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A two-floor network for an architecture studio · Communications and Network Engineering — Elsie Siu</title>
 <meta name="description" content="An architecture studio needs to move large CAD files, take video calls and give visiting clients Wi-Fi. Our two-person team proposed a network for ten people on two floors, with space for twenty. The owner works upstairs on 16/F and the shared storage sits downstairs on 15/F, so a basic floor-by-floor division only solves part of the brief."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
-<link rel="stylesheet" href="portfolio-header.css">
-<script src="portfolio-header.js" defer></script>
+<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
+<script src="portfolio-header.js?v=projects-menu" defer></script>
 <!-- /portfolio chrome -->
 </head>
 <body>
@@ -15,11 +15,15 @@
       <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
     </a>
     <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
-      <a href="./#school-projects">School projects</a>
-      <a href="./#competitions">Competitions</a>
-      <a href="./#about">About</a>
-      <a href="./#writing">Writing</a>
-      <a href="./#contact">Contact</a>
+      <details class="ep-projects">
+        <summary>Projects</summary>
+        <div class="ep-project-links">
+          <a href="./#course-projects">Course projects</a>
+          <a href="./#competitions">Competitions &amp; activities</a>
+        </div>
+      </details>
+      <a href="./#about">About me</a>
+      <a href="./#blog">Blog</a>
     </nav>
     <div class="ep-actions">
       <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
@@ -39,4 +43,14 @@
 <img src="course-studio-network-3.webp?v=case-study-2" width="1080" height="660" decoding="async" loading="lazy" alt="Proposed addressing by floor and function. The two /27 staff networks provide room for the planned expansion to twenty people."></a><figcaption>Proposed addressing by floor and function. The two /27 staff networks provide room for the planned expansion to twenty people.</figcaption></figure></div></section>
 <section class="conclusion"><h2>What I took from the design</h2><p>The distinction I would carry into another design is between reaching a server and being allowed to edit a file. A guest should have no access to the NAS. An intern needs network access plus a read-only account. For a handover I would turn those into separate acceptance checks, then add a call during a large file transfer to test the traffic-priority decision.</p></section>
 <nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-cold-storage.html">Cold storage warehouse →</a></nav>
-</main></body></html>
+</main>
+<footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
+  <div class="ep-footer-inner">
+    <h2 id="ep-contact-heading">Contact me</h2>
+    <address class="ep-footer-links">
+      <a href="mailto:siumiu0223@gmail.com">siumiu0223@gmail.com</a>
+      <a href="https://www.linkedin.com/in/elsiesiu/">LinkedIn<span aria-hidden="true"> ↗</span></a>
+    </address>
+    <small class="ep-footer-credit">© 2026 Elsie Siu</small>
+  </div>
+</footer></body></html>

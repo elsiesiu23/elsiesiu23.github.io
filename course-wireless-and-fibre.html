@@ -2,8 +2,8 @@
 <html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wireless and optical fibre transmission · Telecommunications Technology — Elsie Siu</title>
 <meta name="description" content="Our team designed a 5 km wireless link at 5.8 GHz and a long-distance optical fibre link. The client’s proposed fibre route was 20% longer than the 109 km reference distance in our model. Could we carry the signal over 130.8 km and still give the receiver enough margin to distinguish a one from a zero?"><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
-<link rel="stylesheet" href="portfolio-header.css">
-<script src="portfolio-header.js" defer></script>
+<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
+<script src="portfolio-header.js?v=projects-menu" defer></script>
 <!-- /portfolio chrome -->
 </head>
 <body>
@@ -15,11 +15,15 @@
       <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
     </a>
     <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
-      <a href="./#school-projects">School projects</a>
-      <a href="./#competitions">Competitions</a>
-      <a href="./#about">About</a>
-      <a href="./#writing">Writing</a>
-      <a href="./#contact">Contact</a>
+      <details class="ep-projects">
+        <summary>Projects</summary>
+        <div class="ep-project-links">
+          <a href="./#course-projects">Course projects</a>
+          <a href="./#competitions">Competitions &amp; activities</a>
+        </div>
+      </details>
+      <a href="./#about">About me</a>
+      <a href="./#blog">Blog</a>
     </nav>
     <div class="ep-actions">
       <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
@@ -40,4 +44,14 @@
 <img src="course-wireless-and-fibre-4.webp?v=case-study-2" width="722" height="595" decoding="async" loading="lazy" alt="Revised link at 10 Gbps over the same 130.8 km. Its Q factor of 7.24 clears the target with a smaller eye opening."></a><figcaption>Revised link at 10 Gbps over the same 130.8 km. Its Q factor of 7.24 clears the target with a smaller eye opening.</figcaption></figure></div></section>
 <section class="conclusion"><h2>What I learned</h2><p>I would recommend 2.5 Gbps for this route when the client values operating margin. My biggest lesson was knowing which figures to change in a budget: a lower typical connector loss in a data sheet was tempting, but retaining our allowance made the estimate more defensible. Comparing the eye diagrams also helped me explain the cost of running faster in terms a client could see.</p></section>
 <nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-dragon-dice.html">Dragon Dice →</a></nav>
-</main></body></html>
+</main>
+<footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
+  <div class="ep-footer-inner">
+    <h2 id="ep-contact-heading">Contact me</h2>
+    <address class="ep-footer-links">
+      <a href="mailto:siumiu0223@gmail.com">siumiu0223@gmail.com</a>
+      <a href="https://www.linkedin.com/in/elsiesiu/">LinkedIn<span aria-hidden="true"> ↗</span></a>
+    </address>
+    <small class="ep-footer-credit">© 2026 Elsie Siu</small>
+  </div>
+</footer></body></html>

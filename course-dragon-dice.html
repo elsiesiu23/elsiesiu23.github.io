@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="dragon-dice.css">
 <link rel="stylesheet" href="dragon-world.css?v=device-alpha">
 <script src="dragon-game.js" defer></script>
-<link rel="stylesheet" href="portfolio-header.css">
-<script src="portfolio-header.js" defer></script>
+<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
+<script src="portfolio-header.js?v=projects-menu" defer></script>
 <!-- /portfolio chrome -->
 </head>
 <body class="dragon-dice">
@@ -24,11 +24,15 @@
       <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
     </a>
     <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
-      <a href="./#school-projects">School projects</a>
-      <a href="./#competitions">Competitions</a>
-      <a href="./#about">About</a>
-      <a href="./#writing">Writing</a>
-      <a href="./#contact">Contact</a>
+      <details class="ep-projects">
+        <summary>Projects</summary>
+        <div class="ep-project-links">
+          <a href="./#course-projects">Course projects</a>
+          <a href="./#competitions">Competitions &amp; activities</a>
+        </div>
+      </details>
+      <a href="./#about">About me</a>
+      <a href="./#blog">Blog</a>
     </nav>
     <div class="ep-actions">
       <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
@@ -134,6 +138,16 @@ runOnUiThread(() -&gt; {
   <section class="conclusion"><h2>What I learned</h2><p>I used to think a successful API request was the end of the test. With Dragon Dice, I could get a response and still see the wrong sky. Following one value from the response to the artwork taught me where to look when the screen didn’t match my expectation. My next test would deliberately leave out the condition field and check what the player sees alongside the error in the log.</p></section>
   <nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-studio-network.html">Architecture studio network proposal →</a></nav>
 </main>
+<footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
+  <div class="ep-footer-inner">
+    <h2 id="ep-contact-heading">Contact me</h2>
+    <address class="ep-footer-links">
+      <a href="mailto:siumiu0223@gmail.com">siumiu0223@gmail.com</a>
+      <a href="https://www.linkedin.com/in/elsiesiu/">LinkedIn<span aria-hidden="true"> ↗</span></a>
+    </address>
+    <small class="ep-footer-credit">© 2026 Elsie Siu</small>
+  </div>
+</footer>
 <aside class="dd-sound" data-dragon-sound-control aria-label="Game soundtrack" hidden>
   <p class="dd-sound-hint" id="dd-sound-hint"><span data-sound-clue>Hear the game music</span><span class="dd-sound-pointer" aria-hidden="true">↓</span></p>
   <button class="dd-sound-button" type="button" aria-label="Game music" aria-pressed="false" aria-describedby="dd-sound-hint">

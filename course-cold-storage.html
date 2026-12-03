@@ -2,8 +2,8 @@
 <html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cold Storage Warehouse System · Embedded Systems — Elsie Siu</title>
 <meta name="description" content="When an item passes the door of a cold store, the system has two jobs. It needs to record the stock change and keep checking whether the room is cold enough. We built a tabletop warehouse around a Raspberry Pi to try this out. An RFID label identifies the item, a DHT11 measures the air, and a small LCD shows the stock count, the latest event and whether movement has been detected."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
-<link rel="stylesheet" href="portfolio-header.css">
-<script src="portfolio-header.js" defer></script>
+<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
+<script src="portfolio-header.js?v=projects-menu" defer></script>
 <!-- /portfolio chrome -->
 </head>
 <body>
@@ -15,11 +15,15 @@
       <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
     </a>
     <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
-      <a href="./#school-projects">School projects</a>
-      <a href="./#competitions">Competitions</a>
-      <a href="./#about">About</a>
-      <a href="./#writing">Writing</a>
-      <a href="./#contact">Contact</a>
+      <details class="ep-projects">
+        <summary>Projects</summary>
+        <div class="ep-project-links">
+          <a href="./#course-projects">Course projects</a>
+          <a href="./#competitions">Competitions &amp; activities</a>
+        </div>
+      </details>
+      <a href="./#about">About me</a>
+      <a href="./#blog">Blog</a>
     </nav>
     <div class="ep-actions">
       <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
@@ -45,4 +49,14 @@ last_rfid_time = now</code></pre><p>Excerpt from the RFID loop, with comments om
 <img src="course-cold-storage-4.webp?v=case-study-2" width="1536" height="2048" decoding="async" loading="lazy" alt="The live LCD shows separate lines for temperature and humidity, stock counts, the latest event and motion status."></a><figcaption>The live LCD shows separate lines for temperature and humidity, stock counts, the latest event and motion status.</figcaption></figure></div></section>
 <section class="conclusion"><h2>What I learned</h2><p>This was my first RFID driver. The most useful habit I took away was to give each fault a small test of its own. A byte dump could tell me whether I had decoded a label correctly. Timestamps could tell me whether it represented a new visit. Neither test alone answered both questions. My next addition would be a timestamped event log and a remote dashboard so someone could reconstruct a temperature excursion alongside the stock movements.</p></section>
 <nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-robust-regression.html">Robust regression with outliers →</a></nav>
-</main></body></html>
+</main>
+<footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
+  <div class="ep-footer-inner">
+    <h2 id="ep-contact-heading">Contact me</h2>
+    <address class="ep-footer-links">
+      <a href="mailto:siumiu0223@gmail.com">siumiu0223@gmail.com</a>
+      <a href="https://www.linkedin.com/in/elsiesiu/">LinkedIn<span aria-hidden="true"> ↗</span></a>
+    </address>
+    <small class="ep-footer-credit">© 2026 Elsie Siu</small>
+  </div>
+</footer></body></html>
