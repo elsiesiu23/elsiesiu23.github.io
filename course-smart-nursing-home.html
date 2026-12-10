@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-portfolio-page="course">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Nursing Home · Computer Vision and Image Processing — Elsie Siu</title>
+  <meta name="description" content="How I used computer vision to link a colour-coded bowl to its diner, and what happened when two people exchanged bowls in front of one camera.">
+  <link rel="stylesheet" href="course-notes.css?v=case-study-2">
+  <link rel="stylesheet" href="course-smart-nursing-home.css">
+<!-- portfolio chrome -->
+<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
+<script src="portfolio-header.js?v=projects-menu" defer></script>
+<!-- /portfolio chrome -->
+</head>
+<body class="nh-case">
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="./#top" aria-label="Elsie Siu home">
+      <span class="ep-brand-mark" aria-hidden="true">E</span>
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <details class="ep-projects">
+        <summary>Projects</summary>
+        <div class="ep-project-links">
+          <a href="./#course-projects">Course projects</a>
+          <a href="./#competitions">Competitions &amp; activities</a>
+        </div>
+      </details>
+      <a href="./#about">About me</a>
+      <a href="./#blog">Blog</a>
+    </nav>
+    <div class="ep-actions">
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="nh-page wrap" id="main">
+  <section class="nh-hero" aria-labelledby="nh-title">
+    <div class="nh-hero-copy">
+      <p class="nh-meta">Semester 7 · December 2026</p>
+      <p class="nh-course">Computer Vision and Image Processing</p>
+      <h1 id="nh-title">Smart Nursing Home<span>Vision-Based Resident Safety Monitoring System</span></h1>
+      <p class="nh-lead">I could see the orange bowl change hands before our software could say who held it. That gap became the hardest part of my part of our dining-room prototype. I needed the camera to recognise a diner, read the bowl and connect the two before asking staff to check the meal.</p>
+    </div>
+    <figure class="nh-evidence"><a href="nursing-home-camera.webp" aria-label="Enlarge illustration. Tabletop camera on a tripod beside the wired indicator module and coloured bowls in the campus canteen."><img src="nursing-home-camera.webp" width="565" height="375" decoding="async" fetchpriority="high" alt="Tabletop camera on a tripod beside the wired indicator module and coloured bowls in the campus canteen."></a><figcaption>My canteen setup. Moving the tripod back brought both seats into view and reduced the number of pixels across a spoon handle.</figcaption></figure>
+  </section>
+
+  <nav class="nh-contents" aria-label="In this project">
+    <a href="#my-work">My contribution</a><a href="#meal-check">Meal detection</a><a href="#test-results">Test results</a><a href="#lessons">What I learned</a>
+  </nav>
+
+  <section class="nh-section nh-intro" id="my-work">
+    <h2>My contribution</h2>
+    <div>
+      <p>Our two-person project grew out of a question about a Hong Kong care home. If a staff member is helping one diner, what would help them notice a problem at the next table? I set up the USB camera, built face registration and recognition, developed bowl and spoon detection and colour labelling, and designed the main dashboard. My teammate built the fall, sharp-object and restricted-zone checks, the calibration platform and the light and sound alerts.</p>
+      <p>We tested with participants in classroom and campus canteen settings. A bowl colour represented the diet recorded in a test profile. Green meant regular and orange meant puréed. The words I chose for a mismatch were <strong>Check meal</strong>. The camera could see the bowl. The person reviewing the alert could check what was actually being served.</p>
+    </div>
+  </section>
+
+  <section class="nh-section">
+    <h2>Fitting two diners into one frame</h2>
+    <div class="nh-pair">
+      <div>
+        <p>I put a USB 3 camera on a raised tripod. Its 96° diagonal field of view let me fit both seats into a 1920 × 1080 image. Moving it back brought the second bowl into view and made the spoon handle smaller. I used a crop around the hand so the handle occupied more of the detector’s 640 × 640 input.</p>
+        <p>I separated capture and preview encoding from model analysis so staff could follow the handover while the models worked. During one canteen check, the camera delivered 30.3 frames per second and the browser preview showed 23.6. The models analysed 3.7 frames per second. A spoon could move for roughly a quarter of a second between two checks, even when the video looked smooth.</p>
+      </div>
+      <figure class="nh-evidence"><a href="nursing-home-pipeline.webp" aria-label="Enlarge illustration. Five camera checks feed the Mac dashboard, with branches for a saved event, a spoken warning and a light."><img src="nursing-home-pipeline.webp" width="2048" height="1087" decoding="async" loading="lazy" alt="Five camera checks feed the Mac dashboard, with branches for a saved event, a spoken warning and a light."></a><figcaption>Our system diagram traces a single camera feed from analysis on the Mac to the nurse-station dashboard and the local alert outputs.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="nh-section" id="meal-check">
+    <h2>Which diner is holding the bowl?</h2>
+    <p class="nh-opening">My first idea was to check a tray. It gave the camera a fixed place to look, but the tray stayed put when a bowl moved across the table. I switched to looking for the diner’s hand.</p>
+    <div class="nh-pair">
+      <div>
+        <h3>Find the person and the utensil</h3>
+        <p>During registration I collected five face views. YuNet located and aligned the face, and SFace compared its features with the saved samples. I kept the identity unconfirmed when two profiles scored too closely. Shoulder, hip and wrist landmarks then helped locate the space in front of each seated diner. If both people could plausibly hold the same bowl, the owner stayed unconfirmed.</p>
+        <p>The course’s YOLOX detector sometimes returned several boxes for one utensil. Its boxes had two opposite corners, while OpenCV’s duplicate-removal step expected a corner, a width and a height. I corrected that conversion and mapped the boxes from my hand crops back into the full frame. Then I could compare the overlap of two boxes referring to the same bowl.</p>
+      </div>
+      <figure class="nh-evidence"><a href="nursing-home-meal-check.webp" aria-label="Enlarge illustration. Meal-decision flowchart checks that one diner, the bowl colour and the assigned diet are known before testing a mismatch."><img src="nursing-home-meal-check.webp" width="2048" height="1172" decoding="async" loading="lazy" alt="Meal-decision flowchart checks that one diner, the bowl colour and the assigned diet are known before testing a mismatch."></a><figcaption>The meal check waits if the evidence points to more than one diner. A known mismatch moves on to the confirmation step.</figcaption></figure>
+    </div>
+    <div class="nh-code-panel">
+      <div>
+        <h3>Decide when to raise a warning</h3>
+        <p>In my meal-check code, a key identifies the diner, the observed colour and the expected colour. A clear bowl with one verified holder can qualify immediately. Other candidates need three observations spanning at least 0.8 seconds. Once confirmed, the same event can stay visible across frames without creating a new report each time.</p>
+      </div>
+      <figure class="nh-code"><figcaption>Python · <code>wide_meals.py</code></figcaption><pre tabindex="0" aria-label="Python condition for confirming a meal mismatch"><code>ready = (
+    confirmed
+    or key in clear_held_bowls
+    or (samples &gt;= 3 and
+        now - start &gt;= CONFIRM_SECONDS)
+)</code></pre></figure>
+    </div>
+  </section>
+
+  <section class="nh-section" id="test-results">
+    <h2>What the tests actually showed</h2>
+    <div class="nh-pair">
+      <div>
+        <h3>A colour test with a background control</h3>
+        <p>I sampled the centre of a bowl to avoid sleeves and table edges. For a spoon, I looked for a thin connected strip of colour along the handle. We marked eight bowl regions and two background regions in four classroom images, and ran the same regions through the default colour bands and our saved classroom samples.</p>
+        <p>Both settings got <strong>seven of the eight bowl colours</strong> right. The saved samples recovered an orange bowl but lost a green one. They also labelled a tan mat orange. The default bands rejected both background regions. Looking only at the bowl score would have hidden the extra false detection.</p>
+      </div>
+      <figure class="nh-evidence"><a href="nursing-home-colour-samples.webp" aria-label="Enlarge illustration. Ten labelled crops show eight bowl regions and two backgrounds with their expected and detected colours."><img src="nursing-home-colour-samples.webp" width="1100" height="282" decoding="async" loading="lazy" alt="Ten labelled crops show eight bowl regions and two backgrounds with their expected and detected colours."></a><figcaption>With classroom samples, one green region lost its label and a tan background was tagged orange. These fixed crops isolate the colour decision.</figcaption></figure>
+    </div>
+    <h3>Following the handover frame by frame</h3>
+    <p>On 9 December, two enrolled diners exchanged coloured bowls while an unregistered visitor passed behind them. We compared the pictured handovers with the named warnings in the dashboard. Timing from the moment each diner received a bowl exposed failures that a still image could easily hide.</p>
+    <table class="nh-results">
+      <caption>Observations from the recorded demonstration</caption>
+      <thead><tr><th scope="col">Check</th><th scope="col">Observed result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Three bowl transfers</th><td>Five seconds after each handover, all three bowls had the right colour. None of the three visible spoons had its own detection box at that instant.</td></tr>
+        <tr><th scope="row">Time to a named warning</th><td>The three mismatches appeared after about 3–4, 14–15 and 6–7 seconds. Two were visible within the ten-second test window. All three eventually appeared.</td></tr>
+        <tr><th scope="row">What staff could see at a glance</th><td>Across 19 eligible diner observations sampled every ten seconds, a named warning was visible for 5 of 11 mismatches. In 2 of 8 matching observations, a warning from the previous bowl was still on screen.</td></tr>
+        <tr><th scope="row">One visitor, two passes</th><td>Neither pass triggered an unknown-visitor alert on the visitor. An enrolled diner received three new unknown IDs during the recording. Checking the target of each alert changed how we scored the test.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="nh-section">
+    <h2>From a live warning to a staff decision</h2>
+    <p class="nh-opening">I placed the live alert beside the camera view and kept the review history on a separate Reports page. If someone changed bowls before a staff member reached the screen, the earlier warning still needed to be findable.</p>
+    <div class="nh-pair">
+      <figure class="nh-evidence"><a href="nursing-home-report-wireframe.webp" aria-label="Enlarge illustration. Hand-drawn Reports screen with four alert-category charts and space for photographs from saved events."><img src="nursing-home-report-wireframe.webp" width="1684" height="1191" decoding="async" loading="lazy" alt="Hand-drawn Reports screen with four alert-category charts and space for photographs from saved events."></a><figcaption>Our Reports wireframe groups events by category and leaves room for the snapshot a member of staff would review.</figcaption></figure>
+      <div>
+        <p>I used CSS Grid for the dashboard and JavaScript to fetch updates from a Python Flask server. Each event linked one record to its saved snapshot using a unique ID. English and Traditional Chinese labels, a colour key and written alert descriptions helped staff interpret what they saw.</p>
+        <p>On 7 December we recorded a meal event and saved a review decision on the same card 91 seconds later. That interval measured staff review. Handover-to-alert delay came from the video timings above. The 9 December run produced six distinct meal reports with snapshots, all pending when checked.</p>
+        <p>The dashboard also brought in my teammate’s safety events. Our design sent light commands to an ESP32 over USB and played Cantonese prompts through a Bluetooth speaker. Sound was off during the 9 December recording, and the LED was outside the frame, so that run verified the saved meal reports.</p>
+      </div>
+    </div>
+    <figure class="nh-evidence"><a href="nursing-home-alert-outputs.webp" aria-label="Enlarge illustration. The Mac receives USB video, sends serial commands to an ESP32 indicator and plays voice alerts through a Bluetooth speaker."><img src="nursing-home-alert-outputs.webp" width="2045" height="661" decoding="async" loading="lazy" alt="The Mac receives USB video, sends serial commands to an ESP32 indicator and plays voice alerts through a Bluetooth speaker."></a><figcaption>The two output paths in our hardware diagram. The Mac sends the light command over USB and the spoken warning over Bluetooth.</figcaption></figure>
+  </section>
+
+  <section class="nh-section nh-lessons" id="lessons">
+    <h2>What I would test next</h2>
+    <p>When a recognised name stayed visible after a participant put on a mask, I initially read it as a successful match. Then I realised the tracker could have carried an earlier identity forward. I would start a fresh trial with the participant already masked. I learned to ask what first produced a label, how long it persisted and whether the observation actually tested the claim I wanted to make.</p>
+    <p>I would repeat the same labelled handovers at several analysis rates and camera heights. A second camera diagonally across the table could connect a face in one view with a wrist in the other. I would count wrong assignments, missed warnings, duplicate alerts and processing speed on the same recordings. For colour, I would compare all four bowls under window light, shade and evening lamps, including background controls like the tan mat.</p>
+    <p>On the dashboard, my first improvement would be to separate permission to review an alert from permission to edit a diet. I would record who changed each field and when. The prototype showed me that the evidence behind a warning and the record of the human decision belong together.</p>
+  </section>
+
+  <nav class="foot" aria-label="More course projects"><a href="./#course-projects">← All course projects</a><a href="course-analogue-divider.html">Op-amp analogue divider →</a></nav>
+</main>
+<footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
+  <div class="ep-footer-inner">
+    <h2 id="ep-contact-heading">Contact me</h2>
+    <address class="ep-footer-links">
+      <a href="mailto:siumiu0223@gmail.com">siumiu0223@gmail.com</a>
+      <a href="https://www.linkedin.com/in/elsiesiu/">LinkedIn<span aria-hidden="true"> ↗</span></a>
+    </address>
+    <small class="ep-footer-credit">© 2026 Elsie Siu</small>
+  </div>
+</footer>
+</body>
+</html>
