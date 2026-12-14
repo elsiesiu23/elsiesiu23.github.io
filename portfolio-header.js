@@ -30,9 +30,97 @@
     const projects = nav.querySelector('.ep-projects');
     const summary = projects.querySelector('summary');
     const compact = window.matchMedia('(max-width: 55rem)');
+    const stacked = window.matchMedia('(max-width: 42rem)');
+    const categories = [...projects.querySelectorAll('.ep-category')];
+    const currentPanel = projects.querySelector('a[aria-current="page"]')?.closest('.ep-panel');
+    const defaultCategory = categories.find(button => button.nextElementSibling === currentPanel) || categories[0];
+    let preview = false;
+    let previewTimer;
+    let categoryTimer;
+
+    function selectCategory(selected) {
+      clearTimeout(categoryTimer);
+      for (const button of categories) {
+        const active = button === selected;
+        button.setAttribute('aria-expanded', String(active));
+        button.nextElementSibling.hidden = !active;
+      }
+    }
+    function resetCategories() {
+      selectCategory(stacked.matches ? null : defaultCategory);
+    }
+    function closeProjects() {
+      clearTimeout(previewTimer);
+      preview = false;
+      projects.open = false;
+      resetCategories();
+    }
+    // A click keeps a mouse preview open. Touch and keyboard retain native disclosure behaviour.
+    projects.addEventListener('pointerenter', event => {
+      clearTimeout(previewTimer);
+      if (event.pointerType !== 'mouse' || compact.matches || projects.open) return;
+      previewTimer = setTimeout(() => {
+        preview = true;
+        projects.open = true;
+      }, 120);
+    });
+    projects.addEventListener('pointerleave', () => {
+      clearTimeout(previewTimer);
+      if (preview) previewTimer = setTimeout(closeProjects, 180);
+    });
+    summary.addEventListener('click', event => {
+      clearTimeout(previewTimer);
+      if (preview) {
+        event.preventDefault();
+        preview = false;
+      } else if (projects.open) {
+        resetCategories();
+      }
+    });
+    for (const button of categories) {
+      button.hidden = false;
+      const panel = button.nextElementSibling;
+      button.addEventListener('click', () => {
+        preview = false;
+        selectCategory(stacked.matches && !panel.hidden ? null : button);
+        if (stacked.matches) button.scrollIntoView({ block: 'nearest' });
+      });
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse' || stacked.matches || !panel.hidden) return;
+        if (projects.querySelector('.ep-panel:focus-within')) return;
+        // Let the pointer cross the second row on its way into the first panel.
+        categoryTimer = setTimeout(() => selectCategory(button), 110);
+      });
+      button.addEventListener('pointerleave', () => clearTimeout(categoryTimer));
+      button.addEventListener('keydown', event => {
+        const index = categories.indexOf(button);
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          selectCategory(button);
+          panel.querySelector('a').focus();
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const offset = event.key === 'ArrowDown' ? 1 : -1;
+          const next = categories[(index + offset + categories.length) % categories.length];
+          next.focus();
+          if (!stacked.matches) selectCategory(next);
+        }
+      });
+      panel.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        button.focus();
+      });
+    }
+    projects.addEventListener('focusin', event => {
+      if (event.target === summary) return;
+      clearTimeout(previewTimer);
+      clearTimeout(categoryTimer);
+      preview = false;
+    });
 
     function closeMenu() {
-      projects.open = false;
+      closeProjects();
       header.removeAttribute('data-open');
       menu.setAttribute('aria-expanded', 'false');
       menu.setAttribute('aria-label', 'Open menu');
@@ -43,14 +131,16 @@
       menu.setAttribute('aria-expanded', 'true');
       menu.setAttribute('aria-label', 'Close menu');
       projects.open = true;
+      nav.scrollTop = 0;
       summary.focus({ preventScroll: true });
     });
     summary.addEventListener('keydown', event => {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       event.preventDefault();
       projects.open = true;
-      const links = projects.querySelectorAll('a');
-      links[event.key === 'ArrowDown' ? 0 : links.length - 1].focus({ preventScroll: true });
+      const visible = [...projects.querySelectorAll('button, a')].filter(el => !el.closest('[hidden]'));
+      const target = event.key === 'ArrowDown' ? visible[0] : visible[visible.length - 1];
+      target.focus();
     });
     header.addEventListener('click', event => {
       const link = event.target.closest('a');
@@ -71,7 +161,7 @@
       const focusInLinks = projects.contains(document.activeElement) && document.activeElement !== summary;
       if (projects.open && (!menuOpen || focusInLinks)) {
         event.preventDefault();
-        projects.open = false;
+        closeProjects();
         summary.focus({ preventScroll: true });
       } else if (menuOpen) {
         event.preventDefault();
@@ -81,12 +171,12 @@
     });
     document.addEventListener('pointerdown', event => {
       if (!header.contains(event.target)) closeMenu();
-      else if (!projects.contains(event.target)) projects.open = false;
+      else if (!projects.contains(event.target)) closeProjects();
     });
     header.addEventListener('focusout', event => {
       if (!event.relatedTarget) return;
       if (!header.contains(event.relatedTarget)) closeMenu();
-      else if (!projects.contains(event.relatedTarget)) projects.open = false;
+      else if (!projects.contains(event.relatedTarget)) closeProjects();
     });
     function syncMenu() {
       const focused = document.activeElement;
@@ -98,8 +188,10 @@
         summary.focus({ preventScroll: true });
       }
     }
-    if (compact.addEventListener) compact.addEventListener('change', syncMenu);
-    else compact.addListener(syncMenu);
+    for (const media of [compact, stacked]) {
+      if (media.addEventListener) media.addEventListener('change', syncMenu);
+      else media.addListener(syncMenu);
+    }
 
     theme.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';

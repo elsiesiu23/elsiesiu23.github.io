@@ -2,8 +2,8 @@
 <html lang="en" data-portfolio-page="course"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cold Storage Warehouse System · Embedded Systems — Elsie Siu</title>
 <meta name="description" content="When an item passes the door of a cold store, the system has two jobs. It needs to record the stock change and keep checking whether the room is cold enough. We built a tabletop warehouse around a Raspberry Pi to try this out. An RFID label identifies the item, a DHT11 measures the air, and a small LCD shows the stock count, the latest event and whether movement has been detected."><link rel="stylesheet" href="course-notes.css?v=case-study-2"><!-- portfolio chrome -->
-<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
-<script src="portfolio-header.js?v=projects-menu" defer></script>
+<link rel="stylesheet" href="portfolio-header.css?v=project-directory">
+<script src="portfolio-header.js?v=project-directory" defer></script>
 <!-- /portfolio chrome -->
 </head>
 <body>
@@ -18,8 +18,57 @@
       <details class="ep-projects">
         <summary>Projects</summary>
         <div class="ep-project-links">
-          <a href="./#course-projects">Course projects</a>
-          <a href="./#competitions">Competitions &amp; activities</a>
+          <button type="button" class="ep-category" aria-controls="ep-courses" aria-expanded="false" hidden>Course projects</button>
+          <div class="ep-panel" id="ep-courses">
+            <div class="ep-project-groups">
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 2</span>
+                <a href="course-analogue-divider.html">Op-amp analogue divider</a>
+                <a href="course-miucar.html">ESP32 Car Project</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 3</span>
+                <a href="course-wireless-and-fibre.html">Wireless and optical fibre link</a>
+                <a href="course-dragon-dice.html">Dragon Dice</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 4</span>
+                <a href="course-studio-network.html">Architecture studio network</a>
+                <a href="course-cold-storage.html" aria-current="page">Cold storage warehouse</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 5</span>
+                <a href="course-robust-regression.html">Projectile motion analysis</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 6</span>
+                <a href="course-smart-carpark.html">Smart Carpark</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 7</span>
+                <a href="course-smart-nursing-home.html">Smart Nursing Home</a>
+              </div>
+            </div>
+            <a class="ep-all" href="./#course-projects">All course projects<span aria-hidden="true">→</span></a>
+          </div>
+          <button type="button" class="ep-category" aria-controls="ep-competitions" aria-expanded="false" hidden>Competitions &amp; activities</button>
+          <div class="ep-panel" id="ep-competitions">
+            <div class="ep-project-groups">
+              <div class="ep-project-group">
+                <span class="ep-period">2026</span>
+                <a href="bollard.html">AI-Powered Smart Bollard Network</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">2025</span>
+                <a href="fire-detection.html">5G AIoT Kitchen Fire Detection</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">2024</span>
+                <a href="smart-road-sign.html">Smart Road Sign</a>
+              </div>
+            </div>
+            <a class="ep-all" href="./#competitions">All competitions &amp; activities<span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </details>
       <a href="./#about">About me</a>

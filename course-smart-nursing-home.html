@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="nursing-lab.css?v=1">
   <script src="nursing-lab.js?v=1" defer></script>
 <!-- portfolio chrome -->
-<link rel="stylesheet" href="portfolio-header.css?v=projects-menu">
-<script src="portfolio-header.js?v=projects-menu" defer></script>
+<link rel="stylesheet" href="portfolio-header.css?v=project-directory">
+<script src="portfolio-header.js?v=project-directory" defer></script>
 <!-- /portfolio chrome -->
 </head>
 <body class="nh-case">
@@ -26,8 +26,57 @@
       <details class="ep-projects">
         <summary>Projects</summary>
         <div class="ep-project-links">
-          <a href="./#course-projects">Course projects</a>
-          <a href="./#competitions">Competitions &amp; activities</a>
+          <button type="button" class="ep-category" aria-controls="ep-courses" aria-expanded="false" hidden>Course projects</button>
+          <div class="ep-panel" id="ep-courses">
+            <div class="ep-project-groups">
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 2</span>
+                <a href="course-analogue-divider.html">Op-amp analogue divider</a>
+                <a href="course-miucar.html">ESP32 Car Project</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 3</span>
+                <a href="course-wireless-and-fibre.html">Wireless and optical fibre link</a>
+                <a href="course-dragon-dice.html">Dragon Dice</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 4</span>
+                <a href="course-studio-network.html">Architecture studio network</a>
+                <a href="course-cold-storage.html">Cold storage warehouse</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 5</span>
+                <a href="course-robust-regression.html">Projectile motion analysis</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 6</span>
+                <a href="course-smart-carpark.html">Smart Carpark</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 7</span>
+                <a href="course-smart-nursing-home.html" aria-current="page">Smart Nursing Home</a>
+              </div>
+            </div>
+            <a class="ep-all" href="./#course-projects">All course projects<span aria-hidden="true">→</span></a>
+          </div>
+          <button type="button" class="ep-category" aria-controls="ep-competitions" aria-expanded="false" hidden>Competitions &amp; activities</button>
+          <div class="ep-panel" id="ep-competitions">
+            <div class="ep-project-groups">
+              <div class="ep-project-group">
+                <span class="ep-period">2026</span>
+                <a href="bollard.html">AI-Powered Smart Bollard Network</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">2025</span>
+                <a href="fire-detection.html">5G AIoT Kitchen Fire Detection</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">2024</span>
+                <a href="smart-road-sign.html">Smart Road Sign</a>
+              </div>
+            </div>
+            <a class="ep-all" href="./#competitions">All competitions &amp; activities<span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </details>
       <a href="./#about">About me</a>
