@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-portfolio-page="{{ page.key }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/shared/icons/miu-04.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png" sizes="180x180">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title | escape }} — Elsie Siu</title>
+  <link rel="stylesheet" href="pages/portfolio.css">
+  <link rel="stylesheet" href="shared/portfolio-header.css?v=miu-04">
+  <script src="shared/portfolio-header.js?v=project-directory" defer></script>
+</head>
+<body id="top">
+<header class="ep-header" data-ep-header>
+  <a class="ep-skip" href="#main">Skip to content</a>
+  <div class="ep-header-inner">
+    <a class="ep-brand" href="./#top" aria-label="Elsie Siu home">
+      <img class="ep-brand-mark" src="/shared/icons/miu-04.svg" alt="" width="40" height="40">
+      <span class="ep-brand-name">Elsie Siu<span aria-hidden="true">.</span></span>
+    </a>
+    <nav class="ep-nav" id="ep-nav" aria-label="Main navigation">
+      <details class="ep-projects">
+        <summary>Projects</summary>
+        <div class="ep-project-links">
+          <button type="button" class="ep-category" aria-controls="ep-courses" aria-expanded="false" hidden>Course projects</button>
+          <div class="ep-panel" id="ep-courses">
+            <div class="ep-project-groups">
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 2</span>
+                <a href="course-analogue-divider.html">Op-amp analogue divider</a>
+                <a href="course-miucar.html">ESP32 Car Project</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 3</span>
+                <a href="course-wireless-and-fibre.html">Wireless and optical fibre link</a>
+                <a href="course-dragon-dice.html">Dragon Dice</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 4</span>
+                <a href="course-studio-network.html">Architecture studio network</a>
+                <a href="course-cold-storage.html">Cold storage warehouse</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 5</span>
+                <a href="course-robust-regression.html">Projectile motion analysis</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 6</span>
+                <a href="course-smart-carpark.html">Smart Carpark</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">Semester 7</span>
+                <a href="course-smart-nursing-home.html">Smart Nursing Home</a>
+              </div>
+            </div>
+            <a class="ep-all" href="projects.html#course-projects">All course projects<span aria-hidden="true">→</span></a>
+          </div>
+          <button type="button" class="ep-category" aria-controls="ep-competitions" aria-expanded="false" hidden>Competitions &amp; activities</button>
+          <div class="ep-panel" id="ep-competitions">
+            <div class="ep-project-groups">
+              <div class="ep-project-group">
+                <span class="ep-period">2026</span>
+                <a href="bollard.html">AI-Powered Smart Bollard Network</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">2025</span>
+                <a href="fire-detection.html">5G AIoT Kitchen Fire Detection</a>
+              </div>
+              <div class="ep-project-group">
+                <span class="ep-period">2024</span>
+                <a href="smart-road-sign.html">Smart Road Sign</a>
+              </div>
+            </div>
+            <a class="ep-all" href="projects.html#competitions">All competitions &amp; activities<span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </details>
+      <a href="about.html">About me</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+    <div class="ep-actions">
+      <a class="home-contact" href="#contact">Contact me ↗</a>
+      <button class="ep-icon ep-theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden><span aria-hidden="true">◐</span></button>
+      <button class="ep-icon ep-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ep-nav" hidden>
+        <span class="ep-menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  {{ content }}
+</main>
+<footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
+  <div class="ep-footer-inner">
+    <h2 id="ep-contact-heading">Contact me</h2>
+    <address class="ep-footer-links">
+      <a href="mailto:siumiu0223@gmail.com">siumiu0223@gmail.com</a>
+      <a href="https://www.linkedin.com/in/elsiesiu/">LinkedIn<span aria-hidden="true"> ↗</span></a>
+    </address>
+    <small class="ep-footer-credit">© 2026 Elsie Siu</small>
+  </div>
+</footer>
+</body>
+</html>

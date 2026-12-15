@@ -4,7 +4,9 @@
 
 | Folder or file | What’s inside |
 | --- | --- |
-| [index.html](index.html) | Homepage, project directory, about me and blog |
+| [index.html](index.html) | Interactive desk, project playground and timeline |
+| [home](home/) | Homepage artwork, styles and interactions |
+| [pages](pages/) | Project directory, about me and blog, using the [portfolio layout](_layouts/portfolio.html) |
 | [courses](courses/) | One folder per course project, with its own page, images and any media or custom code |
 | [competitions](competitions/) | Smart Bollard, Kitchen Fire Detection and Smart Road Sign |
 | [shared](shared/) | Navigation, theme controls and shared styles |
