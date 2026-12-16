@@ -154,7 +154,13 @@
     player.focus({preventScroll: true});
   });
 
-  const bunny = document.querySelector('.rabbit');
+  // Suppress native image actions here while keeping the sticker's pointer gestures.
+  const portrait = document.querySelector('.portrait');
+  for (const type of ['dragstart', 'contextmenu']) {
+    portrait.addEventListener(type, event => event.preventDefault());
+  }
+
+  const bunny = portrait.querySelector('.rabbit');
   bunny.disabled = false;
   document.querySelector('#rabbit-hint').hidden = false;
   let drag;

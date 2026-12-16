@@ -448,6 +448,8 @@ html:has(dialog[open]) { overflow: hidden; }
   pointer-events: none;
 }
 .portrait { position: relative; background: var(--mist); user-select: none; -webkit-user-select: none; }
+.portrait, .portrait img { -webkit-touch-callout: none; -webkit-user-drag: none; }
+.portrait img { pointer-events: none; }
 .scribble { position: absolute; inset: 0; width: 100%; height: 100%; color: #fa6037; pointer-events: none; }
 .rabbit {
   position: absolute;
@@ -467,7 +469,6 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .rabbit:enabled { cursor: grab; }
 .rabbit.dragging { cursor: grabbing; }
-.rabbit img { pointer-events: none; }
 .print figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .2rem; padding: 4% 1% 1%; font-size: clamp(.85rem, 1.2vw, 1rem); }
 .print time { font: 500 .82rem ui-monospace, monospace; }
 #main #rabbit-hint { margin-top: 1.65rem; font-size: .92rem; color: var(--text); text-align: center; }
