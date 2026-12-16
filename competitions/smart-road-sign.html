@@ -8,8 +8,8 @@ layout: null
   <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png" sizes="180x180">
   <meta name="description" content="Elsie Siu’s Smart Road Sign for Hong Kong pairs an LED arrow with a FlutterFlow iPad interface. Explore the prototype and the GWIN 2024 proposal.">
   <title>Smart Road Sign — Elsie Siu</title>
-  <link rel="stylesheet" href="competitions/smart-road-sign/sign.css">
-  <script defer src="competitions/smart-road-sign/sign.js"></script>
+  <link rel="stylesheet" href="competitions/smart-road-sign/sign.css?v=daycamp-1">
+  <script defer src="competitions/smart-road-sign/sign.js?v=daycamp-1"></script>
 <!-- portfolio chrome -->
 <link rel="stylesheet" href="shared/portfolio-header.css?v=miu-04">
 <script src="shared/portfolio-header.js?v=project-directory" defer></script>
@@ -158,7 +158,7 @@ layout: null
       <p class="display-intro">I learnt FlutterFlow by building the Victoria Peak home screen and the Peak Tram page. I kept the location and weather visible above six large buttons. Each has an icon and a short label, so someone looking for a lift can go straight to Barrier-Free.</p>
       <div class="demo">
         <div class="device">
-          <p class="hint">Pick a tile to explore our proposal</p>
+          <p class="hint">Pick a tile to jump to its slide</p>
           <div class="ipad">
             <div class="screen">
               <div class="bar">Smart Street Sign</div>
@@ -179,61 +179,121 @@ layout: null
           </div>
           <p class="demo-note">Recreated home screen · Sample weather</p>
         </div>
-        <div class="responses" aria-live="polite" aria-atomic="true">
+        <div class="responses" id="slides" role="region" aria-label="Competition presentation" aria-roledescription="carousel">
+          <div class="deck-controls" hidden>
+            <span class="deck-name">Presentation</span>
+            <span class="deck-count"></span>
+            <button type="button" data-step="-1" aria-label="Previous slide">←</button>
+            <button type="button" data-step="1" aria-label="Next slide">→</button>
+          </div>
+          <div class="deck-panels" aria-live="polite">
+          <article id="background">
+            <h3>Why did we start with toilets?</h3>
+            <p>We came across two stories about visitors struggling to find a public toilet in Hong Kong. One visitor followed the right route and still arrived before opening time. That gave us a useful test for the sign.</p>
+            <a class="enlarge" href="competitions/smart-road-sign/images/slide-3.webp"><img loading="lazy" alt="Slide 3, Hong Kong news reports about wayfinding and tourism in 2024" src="competitions/smart-road-sign/images/slide-3.webp"></a>
+          </article>
+          <article id="impact">
+            <h3>Who else could use the sign?</h3>
+            <p>We started with tourists, then thought about people who already knew the neighbourhood. A local resident might know the quickest way to the tram but still want to check the queue.</p>
+            <a class="enlarge" href="competitions/smart-road-sign/images/slide-4.webp"><img loading="lazy" alt="Slide 4, benefits for visitors and local residents" src="competitions/smart-road-sign/images/slide-4.webp"></a>
+          </article>
+          <article id="sketch">
+            <h3>What should change on a street sign?</h3>
+            <p>We drew a sign with a familiar arrow and a screen below it. The arrow could give a direction at a glance. The touchscreen would have space for changing details such as opening times and local weather.</p>
+            <a class="enlarge" href="competitions/smart-road-sign/images/slide-5.webp"><img loading="lazy" alt="Slide 5, our early sketch and comparison with fixed signs" src="competitions/smart-road-sign/images/slide-5.webp"></a>
+          </article>
           <article id="info">
             <h3>How busy is the Peak Tram?</h3>
             <p>My prototype shows the attraction page. We proposed adding crowd levels from a time-of-flight people counter using GWIN and LoRa, so visitors could decide whether to try another attraction first.</p>
             <a class="enlarge" href="competitions/smart-road-sign/images/slide-6.webp"><img loading="lazy" alt="Slide 6, attraction information and a proposed crowd heatmap" src="competitions/smart-road-sign/images/slide-6.webp"></a>
-          </article>
-          <article id="wifi">
-            <h3>Where can I get online?</h3>
-            <p>A visitor who runs out of mobile data cannot easily look up a hotspot. The sign could point them towards the nearest public Wi-Fi location without asking them to download an app.</p>
-            <a class="enlarge" href="competitions/smart-road-sign/images/slide-9.webp"><img loading="lazy" alt="Slide 9, locating nearby government Wi-Fi hotspots" src="competitions/smart-road-sign/images/slide-9.webp"></a>
           </article>
           <article id="weather">
             <h3>Will I need an umbrella?</h3>
             <p>We proposed pairing forecasts from the Hong Kong Observatory API with local temperature and humidity readings from a DHT11 sensor. The iPad could show conditions at the sign alongside a rain forecast for the walk ahead.</p>
             <a class="enlarge" href="competitions/smart-road-sign/images/slide-7.webp"><img loading="lazy" alt="Slide 7, the proposed weather service and local sensor" src="competitions/smart-road-sign/images/slide-7.webp"></a>
           </article>
-          <article id="aid">
-            <h3>Where is the nearest AED?</h3>
-            <p>We gave first aid its own tile. The proposal called for a directory of AEDs and first-aid stations, with distance and direction displayed together. Keeping those locations up to date would be essential.</p>
-            <a class="enlarge" href="competitions/smart-road-sign/images/slide-10.webp"><img loading="lazy" alt="Slide 10, proposed directory of first-aid facilities" src="competitions/smart-road-sign/images/slide-10.webp"></a>
-          </article>
           <article id="toilet">
             <h3>Is the closest toilet open?</h3>
             <p>This was the question that shaped our design. We proposed checking availability alongside distance, so a visitor could choose an open facility before setting off.</p>
             <a class="enlarge" href="competitions/smart-road-sign/images/slide-8.webp"><img loading="lazy" alt="Slide 8, finding a nearby toilet that is available" src="competitions/smart-road-sign/images/slide-8.webp"></a>
+          </article>
+          <article id="wifi">
+            <h3>Where can I get online?</h3>
+            <p>A visitor who runs out of mobile data cannot easily look up a hotspot. The sign could point them towards the nearest public Wi-Fi location without asking them to download an app.</p>
+            <a class="enlarge" href="competitions/smart-road-sign/images/slide-9.webp"><img loading="lazy" alt="Slide 9, locating nearby government Wi-Fi hotspots" src="competitions/smart-road-sign/images/slide-9.webp"></a>
+          </article>
+          <article id="aid">
+            <h3>Where is the nearest AED?</h3>
+            <p>We gave first aid its own tile. The proposal called for a directory of AEDs and first-aid stations, with distance and direction displayed together. Keeping those locations up to date would be essential.</p>
+            <a class="enlarge" href="competitions/smart-road-sign/images/slide-10.webp"><img loading="lazy" alt="Slide 10, proposed directory of first-aid facilities" src="competitions/smart-road-sign/images/slide-10.webp"></a>
           </article>
           <article id="access">
             <h3>Can I get there without stairs?</h3>
             <p>A short route can be a dead end for a wheelchair user or someone carrying luggage. We proposed showing nearby lifts and directions to step-free facilities at the junction where people choose their route.</p>
             <a class="enlarge" href="competitions/smart-road-sign/images/slide-11.webp"><img loading="lazy" alt="Slide 11, wayfinding for accessible facilities and lifts" src="competitions/smart-road-sign/images/slide-11.webp"></a>
           </article>
-          <small>Original presentation in Chinese · Select the slide to enlarge</small>
+          <article id="companion">
+            <h3>What happens after you walk away?</h3>
+            <p>We sketched a companion app called <span lang="zh-HK">路路通</span>. It would bring together information from several signs, so visitors could check what was ahead as they walked.</p>
+            <a class="enlarge" href="competitions/smart-road-sign/images/slide-12.webp"><img loading="lazy" alt="Slide 12, our companion app concept for exploring information from multiple signs" src="competitions/smart-road-sign/images/slide-12.webp"></a>
+          </article>
+          <article id="feasibility">
+            <h3>What would it take to put this outdoors?</h3>
+            <p>We looked at the cost of sensors and communications, and how to keep the information useful. We also considered adding voice search and more languages to make the sign easier to use.</p>
+            <a class="enlarge" href="competitions/smart-road-sign/images/slide-13.webp"><img loading="lazy" alt="Slide 13, technical and economic feasibility and possible future improvements" src="competitions/smart-road-sign/images/slide-13.webp"></a>
+          </article>
+          <article id="pilot">
+            <h3>Where would we put the first one?</h3>
+            <p>We picked two places for a possible trial. Outside the Peak Tower, a visitor could check a queue before joining it. At Exit L3 in Tsim Sha Tsui, the sign could help people choose a direction as soon as they reached street level.</p>
+            <a class="enlarge" href="competitions/smart-road-sign/images/slide-14.webp"><img loading="lazy" alt="Slide 14, proposed trial sites at Middle Road and Nathan Road, and outside the Peak Tower" src="competitions/smart-road-sign/images/slide-14.webp"></a>
+          </article>
+          </div>
+          <div class="filmstrip" hidden></div>
+          <small>Original slides in Chinese · Select a slide to enlarge</small>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="wrap chapter proposal" aria-labelledby="proposal-title">
-    <div class="marker">The competition proposal</div>
-    <h2 id="proposal-title">Where would we put the first one?</h2>
-    <p>We picked two places for a possible trial. Outside the Peak Tower, a visitor could check an attraction before joining a queue. At Exit L3 in Tsim Sha Tsui, the choice of direction matters as soon as you reach street level.</p>
-    <div class="slides">
+  <section class="wrap chapter moments" id="emsd" aria-labelledby="emsd-title">
+    <div class="camp">
+      <div class="marker">Behind the scenes</div>
+      <h2 id="emsd-title">From day camp to demo day</h2>
+      <p>Before the finals, I went to the GWIN Day Camp to learn how Hong Kong’s <a href="https://www.emsd.gov.hk/en/engineering_services/project_management_consultancy/highlights_of_work/gwin/" target="_blank" rel="noopener noreferrer">Government Wide IoT Network</a> connects sensors across the city. We wanted to use it to show visitors how busy the Peak Tram was before they walked to the station.</p>
       <figure>
-        <a class="enlarge" href="competitions/smart-road-sign/images/slide-5.webp"><img loading="lazy" src="competitions/smart-road-sign/images/slide-5.webp" alt="Original feature comparison with a sketch of the sign and interactive display."></a>
-        <figcaption>Our early sketch and comparison with fixed signs</figcaption>
-      </figure>
-      <figure>
-        <a class="enlarge" href="competitions/smart-road-sign/images/slide-12.webp"><img loading="lazy" src="competitions/smart-road-sign/images/slide-12.webp" alt="Proposed companion app showing information from multiple signs."></a>
-        <figcaption><span lang="zh-HK">路路通</span>, our idea for a companion app</figcaption>
-      </figure>
-      <figure>
-        <a class="enlarge" href="competitions/smart-road-sign/images/slide-14.webp"><img loading="lazy" src="competitions/smart-road-sign/images/slide-14.webp" alt="Photos and maps of the two proposed locations at Middle Road and Nathan Road, and outside the Peak Tower."></a>
-        <figcaption>Two proposed trial sites in Hong Kong</figcaption>
+        <div class="video-frame">
+          <a class="video-poster" href="https://www.youtube.com/watch?v=aKqZb2yKauc" target="_blank" rel="noopener noreferrer" aria-label="Play the GWIN Day Camp video">
+            <img width="1600" height="900" loading="lazy" src="competitions/smart-road-sign/images/day-camp.webp" alt="GWIN 2024 Day Camp group photo. I’m on the right in a checked shirt and blue mask.">
+            <svg class="camp-mark" viewBox="0 0 1600 900" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1087 420C1035 390 989 443 1006 489S1099 528 1110 475Q1118 430 1078 416Q1049 405 1022 430"/>
+              <path d="M1085 391Q1134 306 1188 339M1084 362L1084 395L1116 380"/>
+              <text x="1196" y="350" transform="rotate(7 1196 350)" stroke="none" fill="currentColor">Me!</text>
+            </svg>
+            <span class="play-label"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1l11 7-11 7z"/></svg> Play Day Camp</span>
+          </a>
+        </div>
+        <figcaption>
+          <span>That’s me on the right in the checked shirt and blue mask.</span>
+          <a class="jump-time" href="https://www.youtube.com/watch?v=aKqZb2yKauc&amp;t=140s" target="_blank" rel="noopener noreferrer">Group shot at 2:20 ↗</a>
+        </figcaption>
       </figure>
     </div>
+    <figure class="snapshot">
+      <div class="print">
+        <div class="portrait">
+          <img class="day-photo" src="competitions/smart-road-sign/images/presentation-day.webp" width="1536" height="2048" loading="lazy" alt="My teammate and I beside our sign at EMSD on presentation day. I’m on the right.">
+          <button class="rabbit" type="button" aria-label="Move the rabbit sticker to reveal Elsie" aria-describedby="rabbit-hint" disabled>
+            <img width="480" height="720" alt="" draggable="false" src="competitions/smart-road-sign/images/rabbit.webp">
+          </button>
+          <svg class="scribble" aria-hidden="true" viewBox="0 0 1536 2048" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M317 522Q280 411 227 452Q190 477 319 554Q449 440 393 418Q345 402 317 522Z"/>
+            <path d="M1355 506q31-7 42-65q10 55 49 65q-40 11-49 69q-10-58-42-69zm-52 89q19-2 27-37q4 32 25 37q-21 6-25 37q-7-32-27-37z"/>
+          </svg>
+        </div>
+        <figcaption><strong>Presentation day at EMSD</strong><time datetime="2024-12-07">7 Dec 2024</time></figcaption>
+      </div>
+      <p id="rabbit-hint" hidden>Drag or tap the bunny to find me. It’ll hop back!</p>
+    </figure>
   </section>
 
   <section class="result" id="result" aria-labelledby="result-title">
@@ -246,6 +306,7 @@ layout: null
         </div>
         <p>My teammate and I represented the Hong Kong Institute of Vocational Education. We brought the working sign to the presentation so we could show the judges exactly how the arrow and the iPad shared the job.</p>
       </div>
+      <a class="record" href="https://engineering.vtc.edu.hk/en/PastHighlightsOthersDetails.php?EDLDID=122" target="_blank" rel="noopener noreferrer">See the results at IVE Engineering ↗</a>
       <div class="event">
         <a class="enlarge" href="competitions/smart-road-sign/images/pitch.webp"><img loading="lazy" src="competitions/smart-road-sign/images/pitch.webp" alt="Presenting the attraction information slide beside our working sign."></a>
         <a class="enlarge" href="competitions/smart-road-sign/images/award.webp"><img loading="lazy" src="competitions/smart-road-sign/images/award.webp" alt="Our team receiving the award on the GWIN 2024 stage."></a>
@@ -268,6 +329,11 @@ layout: null
   <dialog aria-label="Enlarged project image">
     <form method="dialog"><button aria-label="Close image">Close ×</button></form>
     <img alt="">
+    <div class="deck-controls" hidden>
+      <span class="deck-count" aria-live="polite"></span>
+      <button type="button" data-step="-1" aria-label="Previous slide">←</button>
+      <button type="button" data-step="1" aria-label="Next slide">→</button>
+    </div>
   </dialog>
 </main>
 <footer class="ep-footer" id="contact" aria-labelledby="ep-contact-heading">
