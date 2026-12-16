@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="580" height="840" viewBox="105 -130 580 840" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Judy in her navy police cap</title>
+  <defs>
+    <linearGradient id="crown" x1="0" y1="0" x2=".77" y2="1">
+      <stop stop-color="#59618c"/><stop offset=".55" stop-color="#384268"/><stop offset="1" stop-color="#252744"/>
+    </linearGradient>
+    <linearGradient id="brim" x1="0" y1=".16" x2=".88" y2=".45">
+      <stop stop-color="#33283a"/><stop offset=".44" stop-color="#221b2b"/><stop offset="1" stop-color="#161627"/>
+    </linearGradient>
+    <linearGradient id="metal" x1=".25" y1="0" x2=".46" y2="1">
+      <stop stop-color="#fff5bf"/><stop offset=".49" stop-color="#ffc46b"/><stop offset=".5" stop-color="#e69a49"/><stop offset="1" stop-color="#ffdf91"/>
+    </linearGradient>
+    <linearGradient id="coat" x1=".06" y1="0" x2=".37" y2="1">
+      <stop stop-color="#908398"/><stop offset=".58" stop-color="#b8abb9"/><stop offset="1" stop-color="#eacdc8"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2=".1" y2=".9">
+      <stop stop-color="#8a4759"/><stop offset=".46" stop-color="#ef9291"/><stop offset="1" stop-color="#ffc3ac"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#271f4c"/><stop offset=".4" stop-color="#68508b"/><stop offset=".95" stop-color="#bb92dc"/>
+    </linearGradient>
+    <path id="left-ear" d="M233 373C202 460 195 600 256 661C272 678 294 691 310 681C349 657 361 552 352 453L304 380Z"/>
+    <path id="right-ear" d="M482 427C497 486 519 601 552 630C570 643 587 627 594 601C611 546 595 458 564 401Z"/>
+    <path id="head" d="M258 186Q232 222 221 285L227 282Q217 302 215 321L221 316Q215 344 227 364L221 363C233 399 272 421 317 434L311 436Q353 450 373 453Q440 478 499 451L516 446L510 444Q572 428 607 393L605 400Q642 365 635 317L641 322Q640 300 628 277L634 282Q624 249 607 220L577 134L404 103Z"/>
+    <path id="cap" d="M224 290C164 263 117 206 130 150C143 91 176 19 231 -36C286 -92 403 -113 482 -108C556 -104 611 -75 638 -20C660 26 672 88 655 144Q645 199 611 235L509 125L318 198Z"/>
+    <path id="left-eye" d="M294 258C281 228 315 205 347 207C382 207 404 223 408 249Q409 271 400 276C375 286 309 284 294 258Z"/>
+    <path id="right-eye" d="M525 261C520 226 540 207 568 211Q591 213 601 249Q608 268 592 276C568 285 528 278 525 261Z"/>
+    <clipPath id="face-mask"><use xlink:href="#head"/></clipPath>
+    <clipPath id="gaze"><use xlink:href="#left-eye"/><use xlink:href="#right-eye"/></clipPath>
+    <g id="pupil">
+      <ellipse rx="38" ry="41" fill="url(#iris)" stroke="#33213d" stroke-width="4"/>
+      <path fill="#d5adfa" d="M-32 3Q-23 36 4 29Q20 26 30 13Q25 34 1 37Q-30 38 -32 3"/>
+      <ellipse cx="3" cy="1" rx="28" ry="30" fill="#141123"/>
+      <path fill="#24345a" d="M-23 -2Q1 -20 29 -5Q31 3 29 7Q3 1 -22 8Z"/>
+      <ellipse cx="-10" cy="-12" rx="5.8" ry="5" fill="#fffdf5"/>
+      <circle cx="-17" cy="-5" r="2.1" fill="#c0e1ff"/>
+      <path d="M-31 10L-28 9M-29 15L-25 13M24 23L27 26" stroke="#f7d8ff" stroke-width="2.6"/>
+    </g>
+  </defs>
+
+  <!-- Ivory cut edge and the two ears behind the cheeks. -->
+  <g fill="#fff7de" stroke="#fff7de" stroke-width="26">
+    <use xlink:href="#left-ear"/><use xlink:href="#right-ear"/>
+    <use xlink:href="#head"/><use xlink:href="#cap"/>
+  </g>
+  <use xlink:href="#right-ear" fill="#655069" stroke="#221b34" stroke-width="6"/>
+  <path d="M510 432Q510 525 560 606Q591 561 562 429Z" fill="#b56376"/>
+  <path fill="#38273f" d="M484 431Q490 476 509 521L512 508L526 529Q538 471 589 480Q583 440 562 403Z"/>
+  <path d="M590 524Q598 581 575 615" stroke="#a77b8d" stroke-width="4"/>
+  <use xlink:href="#left-ear" fill="#79627a" stroke="#281f38" stroke-width="6"/>
+  <path d="M253 403C224 487 226 586 274 642Q304 677 323 635Q355 552 331 430Z" fill="url(#inside)"/>
+  <path d="M235 377Q209 433 212 535L219 511L220 542L238 473L253 444Q314 461 348 509L352 453L296 385Z" fill="#503047"/>
+  <path d="M256 444Q230 529 276 623Q250 595 243 562Q226 502 256 444Z" fill="#b45e70"/>
+  <path d="M225 463Q213 551 247 619M255 629L272 651" stroke="#bc90a0" stroke-width="5"/>
+  <path d="M263 530Q264 575 281 598" stroke="#ffceb1" stroke-width="5"/>
+
+  <!-- Cel shadow and the pale muzzle. -->
+  <use xlink:href="#head" fill="url(#coat)"/>
+  <g clip-path="url(#face-mask)">
+    <path fill="#8d8198" d="M219 256L280 239Q288 273 327 279L306 282L345 294Q285 297 258 278L266 297L242 284L234 311L230 304Q232 350 265 371L251 366Q290 415 373 409L459 457L313 460L194 387Z"/>
+    <path fill="#6c627f" d="M212 328Q226 369 253 381L248 383Q289 419 358 423L438 462L290 450L209 390Z"/>
+    <path fill="#99849a" d="M588 212Q589 266 560 283L581 280L564 291Q595 289 613 269L642 306L630 223Z"/>
+    <path fill="#ecd3ca" d="M375 187Q429 177 517 170L539 213Q511 251 523 276L489 291L408 276Q420 221 375 187"/>
+    <path fill="#937c90" d="M390 296Q417 268 450 263Q470 259 487 265Q502 254 522 265L550 283L504 317L461 316Z"/>
+    <path fill="#f9ebe1" d="M318 394Q316 380 337 361L331 362Q361 321 410 324L398 322Q434 303 481 307Q545 295 579 325L569 325Q600 340 601 372L606 366Q607 393 580 414L591 413L546 447L450 472L377 452Q341 432 318 394Z"/>
+    <path fill="#dcc4c9" d="M240 351Q302 408 377 394L367 401Q446 422 508 388L501 395Q588 378 626 342Q618 380 582 403L594 401L522 461L411 479L297 425Z"/>
+    <path fill="#fff7ea" d="M354 353Q407 314 451 322L442 325Q471 317 488 331Q518 309 558 325L552 326Q581 336 587 353Q549 332 521 349L484 341L412 345L417 338Z"/>
+    <path fill="#594f68" d="M212 279Q263 216 293 239Q322 197 379 222L393 216L410 236L416 201L437 211L436 193L471 208L467 196Q499 207 517 225L529 207L539 219Q576 193 628 261L603 84L321 92Z"/>
+    <path fill="#2a2237" d="M229 242Q333 181 392 194L381 180Q410 179 437 186L427 172Q506 164 543 193L540 183Q572 184 600 212L628 225L571 104L318 116Z"/>
+    <g stroke="#745e77" stroke-width="3.2">
+      <path d="M267 300L256 310M277 306L268 316M288 311L281 319M609 294L615 302M602 299L607 306"/>
+    </g>
+    <g stroke="#ffe7db" stroke-width="2.8">
+      <path d="M296 332L314 339M298 348L308 351M588 324L602 317M378 370L398 361M559 365L571 370"/>
+    </g>
+  </g>
+  <use xlink:href="#head" stroke="#291e35" stroke-width="6"/>
+
+  <!-- The eyelids are asymmetric to keep the upward camera angle. -->
+  <g clip-path="url(#gaze)">
+    <path fill="#fffdfa" d="M274 199H610V300H274Z"/>
+    <path fill="#d1c0d1" d="M281 271Q310 202 402 246L404 204L292 196ZM523 245Q567 196 606 264L603 205H534Z"/>
+    <use xlink:href="#pupil" transform="translate(371 258) rotate(-7)"/>
+    <use xlink:href="#pupil" transform="translate(554 258) rotate(-16) scale(.84 1)"/>
+  </g>
+  <path fill="#1f162b" d="M291 258Q283 245 286 234L274 218L292 224C311 198 354 192 389 214Q410 228 410 253Q401 222 369 215C326 205 293 223 291 258ZM525 256Q519 215 550 207Q581 198 597 221L605 215L601 232L604 265Q597 238 584 225Q562 204 540 221Q527 232 525 256Z"/>
+  <path d="M293 257Q303 278 355 281M399 277L384 280M528 267Q539 281 577 279M588 277L596 273" stroke-width="3" stroke="#764861"/>
+  <path fill="#332039" d="M277 198Q301 177 345 188Q391 203 410 211Q396 220 358 205Q312 189 277 198ZM522 210Q540 184 572 180L593 188Q558 187 522 210Z"/>
+  <path d="M307 197Q331 186 371 202M542 201Q557 192 572 193" stroke="#87677b" stroke-width="2.5"/>
+
+  <!-- Small rose nose and the closed, downward mouth. -->
+  <path fill="#d47582" d="M437 298Q439 287 464 292Q492 298 506 292Q531 285 528 298Q524 306 512 312L492 325Q484 324 471 315Q450 312 437 298Z" stroke="#994d63" stroke-width="3.6"/>
+  <path fill="#ffaba1" d="M442 298Q459 294 471 299Q485 304 521 295Q521 300 504 309L492 320Q484 322 473 313L461 308Z"/>
+  <path d="M449 299L461 300" stroke="#fff3db" stroke-width="4.8"/>
+  <path d="M491 324L491 348" stroke="#b07b82" stroke-width="2.6"/>
+  <path d="M454 362Q471 343 494 346Q513 346 524 361Q495 342 454 362Z" fill="#4e293e" stroke="#542f47" stroke-width="1.3"/>
+  <path d="M477 365Q490 361 504 365" stroke="#efd1c8" stroke-width="4"/>
+
+  <!-- Navy cap, curved visor and pressed brass star. -->
+  <use xlink:href="#cap" fill="url(#crown)" stroke="#151627" stroke-width="7"/>
+  <path fill="#626b95" d="M153 116Q210 -80 429 -97Q308 -77 243 -12Q272 -27 282 -25Q203 31 153 116Z"/>
+  <path fill="#22243f" d="M132 148Q138 202 209 208Q202 170 246 97Q233 140 249 159Q310 93 407 74Q540 50 601 75Q641 88 651 45Q669 126 632 189L586 121L396 121L224 284Q128 229 132 148Z"/>
+  <path d="M213 241Q238 72 359 -77M546 -90Q619 -16 630 128" stroke="#232540" stroke-width="4.5"/>
+  <path d="M219 213Q254 50 360 -73M555 -76Q615 -6 628 114" stroke="#727698" stroke-width="2.1" stroke-dasharray="5 6"/>
+  <path d="M219 255C257 98 429 62 532 79Q656 98 623 216L610 227Q566 102 388 166Q275 209 231 266Z" fill="#242745" stroke="#18192d" stroke-width="4.4"/>
+  <path d="M231 232C278 96 444 64 543 88" stroke="#8588a8" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M232 253C304 143 393 111 497 95C615 77 663 155 611 231Q570 128 440 153Q321 168 232 253Z" fill="url(#brim)" stroke="#10101f" stroke-width="7"/>
+  <path d="M255 221Q355 104 517 97Q600 92 622 161Q581 110 539 114L568 118Q443 96 305 197L324 177Z" fill="#463849"/>
+  <path d="M246 229Q356 99 517 95Q575 91 606 122" stroke="#b1908e" stroke-width="3.7"/>
+  <path d="M386 119Q471 94 530 96M550 97L564 100" stroke="#ffe2ba" stroke-width="3.1"/>
+  <ellipse cx="234" cy="238" rx="11" ry="20" transform="rotate(17 234 238)" fill="url(#metal)" stroke="#1b1928" stroke-width="4.5"/>
+  <path d="M228 236Q231 226 237 225" stroke="#fff9d5" stroke-width="4"/>
+  <path d="M609 230L621 222Q626 243 618 251Z" fill="url(#metal)" stroke="#1b1928" stroke-width="4"/>
+  <g stroke="#3f2931" stroke-width="4">
+    <path d="M403 -65L464 -86L519 -64L507 -5L465 62L414 3Z" fill="#1b172b" opacity=".65" stroke="none"/>
+    <path fill="url(#metal)" d="M412 -67L466 -86L514 -66L501 7L464 55L424 18Z"/>
+    <path fill="#ba703b" stroke="none" d="M420 -22L501 -19L494 24L462 14L433 37Z"/>
+    <path fill="#ffd47d" d="M465 -75L480 -44L517 -39L489 -12L496 26L464 9L429 29L436 -10L406 -37L447 -44Z"/>
+  </g>
+  <path fill="#fff8ca" d="M465 -70L463 -22L449 -40ZM413 -36L463 -22L438 -12ZM465 -22L512 -38L486 -15ZM465 -22L465 6L433 24Z"/>
+  <path fill="#ce7941" d="M466 -69L478 -39L464 -22ZM440 -10L464 -22L432 23ZM465 -22L487 -12L492 21Z"/>
+  <path d="M423 -40L448 -44L462 -72M466 46L482 26" stroke="#fff2a8" stroke-width="3.5"/>
+</svg>

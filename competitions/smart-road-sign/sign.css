@@ -451,15 +451,15 @@ html:has(dialog[open]) { overflow: hidden; }
 .scribble { position: absolute; inset: 0; width: 100%; height: 100%; color: #fa6037; pointer-events: none; }
 .rabbit {
   position: absolute;
-  top: 19.1%;
-  left: 63.05%;
-  width: 21.5%;
+  top: 23.8%;
+  left: 59.6%;
+  width: 25%;
   appearance: none;
   background: transparent;
   border: 0;
   padding: 0;
   opacity: 1;
-  transform-origin: 50% 70%;
+  transform-origin: 55% 46%;
   touch-action: none;
   filter: drop-shadow(0 4px 3px #35191a58);
   -webkit-tap-highlight-color: transparent;
